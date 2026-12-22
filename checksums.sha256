@@ -125,7 +125,7 @@ d6d4a658794b8ad18859ca727ee70f38d2f150a0b3610cc7ff1a96778165c974  data/precos/ap
 ef65f125790e197ec3387766d58daef09e1565b5d1ca4ed7df88c3db6df912cf  data/precos/manual/ibm-watsonx-ai-2026-08-13.json
 76e30e636f02c3b4ef1c794fc26a6661e9541ea7c0c82384351448fc067bce0f  divergences.tsv
 78f8696eeac21f955a0798a44354b827d21952c30f0a8a5e4bb96601820899f0  docs/adr/ADR-001-scope-and-divergences.md
-9e57ad21c298bd24b096a836149bb4d869284e57f23d0fa4ee07ac43e248aec4  docs/adr/ADR-002-security-baseline-and-protected-main.md
+faf0709101065e8b94622b85409f1f075d9c9c2bf0d7c6d3e7de2feccb03c04f  docs/adr/ADR-002-security-baseline-and-protected-main.md
 75f8e74247768724968bd6d1369871a7c02228ec11f10869fa14410f320e84ac  docs/adr/ADR-003-resealing-the-tree-and-keeping-the-v1-7-1-seal.md
 654810c08e7887a751d682194a39973f443b6235a554a344762a8fa442e9c760  docs/chain-ledger.tsv
 75abea97fa93d7fb2a5952572a4755bd35ff596d2f12d6f54e3d0b6dcea7e470  docs/seal-history.json

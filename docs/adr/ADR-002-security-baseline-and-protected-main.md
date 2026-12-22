@@ -21,8 +21,8 @@ must stay exactly as published.
 4. `SECURITY.md` names a private reporting channel and response times.
 5. The default branch is protected by a ruleset with no bypass: pull requests only (squash), signed commits, linear
    history, no force push or deletion, required status checks, and secret scanning with push protection.
-6. Only workflow, policy and documentation files are added. Sealed content is untouched: `python make_provenance.py --verify`
-   gives the same result before and after, and no tag or release is created.
+6. Only workflow, policy and documentation files are added; no price record, table or figure changes, and no tag or release
+   is created. The tree seal covers every published file, so it has to be rebuilt; ADR-003 records how.
 
 ## Alternatives considered
 
