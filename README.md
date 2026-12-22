@@ -15,6 +15,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![tests: 86](https://img.shields.io/badge/tests-86_passing-0f766e)
 ![prices captured 2026-08-13](https://img.shields.io/badge/prices%20captured-2026--08--13-c2410c)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
 </div>
 
@@ -100,7 +101,7 @@ Ran 86 tests in 2.9s
 OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 175 files verified
+[OK] 177 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -215,7 +216,7 @@ python3 make_provenance.py --verify      # this tree matches its own checksums
 shasum -a 256 -c checksums.sha256        # or the plain-text digest list
 ```
 
-- **Tree seal** (`tree_hash`): an RFC 6962 Merkle root over every published file (`175` files). The terminal
+- **Tree seal** (`tree_hash`): an RFC 6962 Merkle root over every published file (`177` files). The terminal
   recordings in `assets/demo/` print this seal, so they are kept outside it.
 - **Bridge to the sealed chain**: two stages of the study's hash chain, the frozen environment and the 46 JSON price
   records, are recomputed here from the published files and compared with the sealed values (last run

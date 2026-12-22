@@ -27,7 +27,14 @@
       "files": 172,
       "tree_hash": "c7e06d733db0bed196f2e5252ac7827902951bf02eaa39f9ad9c159d728a67b6",
       "how_to_check": "git checkout acaab7b && python3 make_provenance.py --verify"
+    },
+    {
+      "state": "main after the lint gate and the test policy (pull request 2)",
+      "commit": "55ae1e86ffb8e3821862670e4c87fdae44f60df7",
+      "files": 175,
+      "tree_hash": "923609ef9cc58163e6d71e50323a3e37cf7f5c014cc94dc3a497e2acfd7766a5",
+      "how_to_check": "git checkout 55ae1e8 && python3 make_provenance.py --verify"
     }
   ],
-  "why_the_seal_changed": "The tree seal covers every published file, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it. The last change (ADR-004) touched only the lint configuration, the CI workflow, the contributing guide, the pull request template, the hash-pinned tool requirements and one public-only test; no file of src/ and no sealed test was edited."
+  "why_the_seal_changed": "The tree seal covers every published file, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it. The last change (ADR-004) touched only the lint configuration, the CI workflow, the contributing guide, the pull request template, the hash-pinned tool requirements and one public-only test; no file of src/ and no sealed test was edited. The change after that (ADR-005) added the Best Practices answers file, the project badge in the five READMEs and the ADR itself; no file of src/, no sealed test, table, figure or price record was edited."
 }

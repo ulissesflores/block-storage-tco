@@ -164,7 +164,8 @@ The tree seal covers every published file, so it changes whenever one changes. T
 commit to check each out, are in [`docs/seal-history.json`](docs/seal-history.json); the reason the current seal
 differs from the one of `v1.7.1` is [ADR-003](docs/adr/ADR-003-resealing-the-tree-and-keeping-the-v1-7-1-seal.md) and
 [ADR-004](docs/adr/ADR-004-lint-gate-and-test-policy.md) (CI and policy files only; no file of `src/` or of the sealed
-tests was edited, so section 4 still lists the right digests). The two
+tests was edited, so section 4 still lists the right digests) and
+[ADR-005](docs/adr/ADR-005-best-practices-answers-in-a-file-and-a-badge.md) (the Best Practices answers file and the badge). The two
 stages bridged to the sealed chain are identical in every state: they cover `env.json` and `data/precos/**/*.json`
 only, and neither moved. The terminal recordings in `assets/demo/` print the seal and are kept outside it.
 
