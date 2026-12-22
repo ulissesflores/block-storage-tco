@@ -114,7 +114,7 @@ are in the byte-identical group; **no captured evidence was edited**.
 | `configs/emenda-04-…json` | `6d1f373df1e3…` | `a30d5c7ee013…` | course identifier removed from a citation of the institution's internal style manual; the rule it cites is the one governing table and figure captions |
 | `configs/emenda-05-…json` | `fe677ef77131…` | `cd661bdf5357…` | idem |
 | `data/precos/MANIFEST.md` | `4a41bfa3e8ef…` | `d3199a4429fb…` | heading only; regenerate it with `python3 src/run_capture.py --manifesto` |
-| `tests/test_tco.py` | `8ea7e772f756…` | `49360bfbf0cf…` | 5 cases removed — they assert over the article text and over a rendered body table, neither published |
+| `tests/test_tco.py` | `8ea7e772f756…` | `49360bfbf0cf…` | 6 cases removed — they assert over the article text and over a rendered body table, neither published |
 | `tests/test_e7.py` | `b1ed0018aa5a…` | `d5873ddc1286…` | 19 cases removed — they depend on the table generator (not published) or read the figure captions |
 
 Four executable files were **added** here and have no sealed counterpart — `run_all.py`,

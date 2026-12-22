@@ -23,7 +23,7 @@ Every price in this repository carries an evidence class, declared line by line 
 
 | Class | What it means | Where it applies |
 |---|---|---|
-| `api-versionada` | fetched from a public API, response body saved as served (AWS offer files reduced to the queried products, with the SHA-256 of the complete file recorded) | AWS offer files (versioned by date); IBM Cloud Global Catalog |
+| `api-versionada` | fetched from a public API, response body saved as served (AWS offer files reduced to the queried products, with the SHA-256 of the complete file recorded) | AWS offer files (versioned by date); IBM Cloud Global Catalog and the Cloud Object Storage provisioning endpoint (the IBM responses are not versioned by date; the label means "API", not "dated") |
 | `pagina-publica` | extracted by rule from a public page whose raw HTML is saved and hashed | IBM watsonx.ai and Cloud Object Storage product pages |
 
 ### 2.1 The three-hop traversal of the IBM catalogue
@@ -100,7 +100,7 @@ transfer out, licences, managed-service premium, backup, support, network/IP/loa
 observability — and an item that does not apply is written as an explicit, justified zero rather
 than omitted. Four configurations are produced: each cloud, each phase.
 
-Three modelling decisions carry more weight than the rest, and each is declared:
+Four modelling decisions carry more weight than the rest, and each is declared:
 
 1. **Commercial parity.** Ten dimensions are held equal across the clouds, and the primary scenario
    is always the lowest-commitment one. Comparing a discounted reserved price on one side against
