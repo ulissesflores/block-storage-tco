@@ -26,6 +26,8 @@ Security and privacy problems are not issues: see [`SECURITY.md`](SECURITY.md).
 ```bash
 python3 make_provenance.py --verify   # your files are the published files
 python3 run_all.py                    # rebuild every table, run the tests, verify the integrity
+python3 -m unittest discover -s tests -q   # the test suite alone (standard library `unittest`)
+ruff check .                          # the linter the CI runs
 ```
 
 What can and cannot be re-run is in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): the frozen price bodies are evidence
@@ -37,6 +39,8 @@ Welcome for documentation, translations of the README by native speakers, and th
 `make_provenance.py`, `assets/brand/`). Before opening one:
 
 - `python3 run_all.py` passes (the tests read the regenerated tables);
+- new or changed behaviour of the code (the cost model, the capture, the integrity layer) comes with a test in
+  [`tests/`](tests/) in the same pull request;
 - a changed number is changed in the test that locks it, and the README follows the table, never the other way round;
 - nothing in `data/precos/` or `PREREGISTRATION.md` changes: they are frozen evidence and a frozen plan.
 

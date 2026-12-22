@@ -19,6 +19,24 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
+# Style-only rules, left out on purpose (docs/adr/ADR-004): E501 (line length) and E741 (a one-letter loop
+# name such as `l` for a row, read in context in the model code).
+ignore = ["E501", "E741"]
+
+# 27 findings sit in files carried over from the sealed working tree. Their digests are recorded in
+# PROVENANCE.md section 4, so they are left as they are and accepted here, file by file, with the exact rules
+# (docs/adr/ADR-004). A new file, or a new kind of finding in these files, fails the lint job.
+[tool.ruff.lint.per-file-ignores]
+"src/capture_manual.py" = ["I001", "UP017"]
+"src/capture_prices.py" = ["UP017", "UP035"]
+"src/catalogo.py" = ["B904", "I001", "UP035"]
+"src/figuras.py" = ["B007", "B905", "I001"]
+"src/filas.py" = ["F541"]
+"src/freeze_env.py" = ["UP017"]
+"src/run_capture.py" = ["B904", "I001", "UP017"]
+"src/tco.py" = ["B905", "F401", "I001"]
+"tests/test_e7.py" = ["I001"]
+"tests/test_tco.py" = ["F401", "I001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

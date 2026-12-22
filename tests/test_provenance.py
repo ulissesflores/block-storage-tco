@@ -23,7 +23,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-import make_provenance as mp   # noqa: E402
+import make_provenance as mp  # noqa: E402
 
 
 class TestMerkle(unittest.TestCase):
