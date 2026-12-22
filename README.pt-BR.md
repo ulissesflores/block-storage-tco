@@ -101,7 +101,7 @@ Ran 86 tests in 2.9s
 OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 172 files verified
+[OK] 175 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -215,7 +215,7 @@ python3 make_provenance.py --verify      # esta árvore bate com seus próprios 
 shasum -a 256 -c checksums.sha256        # ou a lista de digests em texto simples
 ```
 
-- **Selo da árvore** (`tree_hash`): raiz de Merkle RFC 6962 sobre todo arquivo publicado (`172` arquivos). As
+- **Selo da árvore** (`tree_hash`): raiz de Merkle RFC 6962 sobre todo arquivo publicado (`175` arquivos). As
   gravações de terminal em `assets/demo/` imprimem esse selo, por isso ficam fora dele.
 - **Ponte para a cadeia selada**: dois estágios da cadeia de hashes do estudo, o ambiente congelado e os 46 registros
   JSON de preço, são recalculados aqui a partir dos arquivos publicados e comparados com os valores selados (última

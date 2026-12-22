@@ -20,7 +20,14 @@
       "files": 122,
       "tree_hash": "5341f6471590f82176efd93c86359a7471bc2510304fc623fad875e5074de64a",
       "how_to_check": "git checkout ae5e00e && python3 make_provenance.py --verify"
+    },
+    {
+      "state": "main after the five-language README (pull request 1)",
+      "commit": "acaab7b6ddcebb7857256372f73cbbd136b13d42",
+      "files": 172,
+      "tree_hash": "c7e06d733db0bed196f2e5252ac7827902951bf02eaa39f9ad9c159d728a67b6",
+      "how_to_check": "git checkout acaab7b && python3 make_provenance.py --verify"
     }
   ],
-  "why_the_seal_changed": "The tree seal covers every published file, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it."
+  "why_the_seal_changed": "The tree seal covers every published file, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it. The last change (ADR-004) touched only the lint configuration, the CI workflow, the contributing guide, the pull request template, the hash-pinned tool requirements and one public-only test; no file of src/ and no sealed test was edited."
 }
