@@ -1,50 +1,76 @@
 <div align="center">
 
-# Block storage decides the bill
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
+  <img alt="block-storage-tco: two public clouds, one migration, 36 months; a single line item is larger than the whole gap between the providers." src="assets/brand/banner-en-light.svg" width="100%">
+</picture>
 
-**Two public clouds, one migration, 36 months: the block-storage line alone is USD 110,506.59 apart — more than the entire gap between the two providers.**
+**Two public clouds, one migration, 36 months: block storage alone is USD 110,506.60 apart, more than the entire gap between the two providers.**
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21955051-blue.svg)](https://doi.org/10.5281/zenodo.21955051)
-[![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSES/Apache-2.0.txt)
-[![License: CC BY 4.0](https://img.shields.io/badge/data%20%26%20docs-CC--BY--4.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-71_passing-brightgreen.svg)](tests/)
-[![provenance](https://img.shields.io/badge/provenance-SHA--256_chain-informational.svg)](PROVENANCE.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
+
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21955051-0f766e)](https://doi.org/10.5281/zenodo.21955051)
+![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-0f766e)
+![data and docs: CC BY 4.0](https://img.shields.io/badge/data%20%26%20docs-CC--BY--4.0-0f766e)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
+![tests: 86](https://img.shields.io/badge/tests-86_passing-0f766e)
+![prices captured 2026-08-13](https://img.shields.io/badge/prices%20captured-2026--08--13-c2410c)
 
 </div>
 
 > [!IMPORTANT]
-> **Finding.** For a twelve-server migration priced in São Paulo on 13 August 2026, AWS is cheaper
-> than IBM Cloud by **USD 97,832.15 over 36 months** in phase 1 (34.1%) and **USD 337,257.34** in phase 2
-> (23.0%), with both clouds priced at the same number of billed data replicas. The item that
-> produces the gap is **block storage**, and in both phases it is larger than the whole gap, so
-> removing that one line reverses the ranking: USD 110,506.59 against a 97,832.15 gap in phase 1,
-> and USD 216,751.50 against a 128,446.87 gap in phase 2. Compute, the line everyone compares, runs
-> the other way in phase 1: IBM Cloud is **USD 3,348 cheaper** over the same horizon. The verdict
-> does not flip anywhere in the pre-registered sizing grid: 14 of 14 points favour the same
-> provider.
+> **Finding.** For a twelve-server migration priced in São Paulo on **13 August 2026**, AWS is cheaper than IBM Cloud
+> by **USD 97,832.16 over 36 months** in phase 1 (IBM Cloud costs 34.1% more) and by **USD 128,446.87** in phase 2
+> (23.0% more), with both clouds priced at the same number of billed compute replicas (disk replicas differ; see the known limits). The item that produces the gap is
+> **block storage**: in both phases it is larger than the whole gap, so removing that one line reverses the ranking
+> (USD 110,506.60 against 97,832.16 in phase 1, USD 216,751.50 against 128,446.87 in phase 2). Compute, the line everyone
+> compares, runs the other way in phase 1: IBM Cloud is **USD 3,348.07 cheaper**. The cheaper provider does not change
+> at any of the 14 points of the pre-registered sizing sweep (six distinct sizing outcomes, because the SKU
+> ladders are discrete).
 
-This repository is the **evidence and computation** behind a case study on migrating an on-premises
-estate to public cloud. It contains the raw price bodies captured from the providers' public
-endpoints, the code that captured them, the deterministic cost and queueing models built on top,
-the tests that lock every published number, and a cryptographic bridge back to the sealed
-provenance chain of the study.
+> [!WARNING]
+> **Prices are a photograph, not a price list.** Every price here was served on **2026-08-13** and is not today's price.
+> The workload of the twelve servers is synthetic (a declared assumption, not telemetry). Read the result as
+> "under these prices and these assumptions", and re-capture before reusing any number.
 
-The **text of the article is deliberately not here** — scope and rationale in
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
+  <img alt="110,507 USD, block-storage difference over 36 months (phase 1); 97,832 USD, total gap between the providers (phase 1); −3,348 USD, compute difference: here IBM Cloud is the cheaper one; 14/14 sizing points where the cheaper provider does not change" src="assets/brand/cards-en-light.svg" width="100%">
+</picture>
+
+This repository is the **evidence and computation** behind a case study on migrating an on-premises estate to public
+cloud: the price records captured from the providers' public endpoints, the code that captured them, the deterministic
+cost and queueing models built on top, the tests that lock every published number, and a cryptographic bridge to the
+sealed provenance chain of the study. The **text of the article is deliberately not here**; scope and rationale are in
 [`docs/adr/ADR-001-scope-and-divergences.md`](docs/adr/ADR-001-scope-and-divergences.md).
 
 ## What this contributes
 
-1. **Prices that can be audited, not quoted.** 46 raw JSON bodies from the IBM Cloud Global Catalog
-   and the AWS Price List, plus 4 saved HTML pages, all captured on 2026-08-13 with the request path
-   recorded. Every unit price used by the model carries the file it came from
-   ([`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv)).
-2. **A cost verdict that cannot be tuned after the fact.** The sizing grid, the demand vector, the
-   commercial-parity matrix and the break condition were sealed **before** any price existed —
-   [`PREREGISTRATION.md`](PREREGISTRATION.md) — and the chain proves the ordering.
-3. **A reproducible pipeline, verified end to end.** `python3 run_all.py` rebuilds every CSV and
-   every figure from the frozen bodies and then verifies the checksums; on the reference machine the
-   regenerated artefacts are **byte-identical** to the published ones.
+1. **Prices that can be audited, not quoted.** 46 JSON price records (43 from the providers' public APIs, 3 tables
+   extracted from public pages) and 4 saved HTML pages, all captured on 2026-08-13 with the request path recorded. The
+   AWS records hold the products that were queried, with the SHA-256 of the complete provider file recorded beside
+   them. Every line of [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) names the file its
+   price came from.
+2. **A cost plan fixed before the prices existed, and its changes on the record.** The sizing grid, the demand vector,
+   the commercial-parity matrix and the break condition were sealed before any price was captured
+   ([`PREREGISTRATION.md`](PREREGISTRATION.md); the chain proves the order). Eight dated amendments followed and are
+   listed with their effect; the largest one moved the phase 2 gap from 96.5% to 23.0%.
+3. **A pipeline that rebuilds the numbers.** `python3 run_all.py` regenerates all 16 CSV tables from the frozen price
+   records, runs 86 tests and verifies the integrity seal. `--figures` also redraws the five article figures.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/gap-en-dark.svg">
+  <img alt="Per-item decomposition of the 36-month gap between IBM Cloud and AWS in both phases: block storage is 110,507 USD in phase 1 against a total gap of 97,832 USD, and 216,751 USD in phase 2 against 128,447 USD" src="assets/brand/gap-en-light.svg" width="100%">
+</picture>
+
+## See it work
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
+  <img alt="Terminal recording: python3 make_provenance.py --verify recomputes the tree seal and the two stages of the sealed chain; python3 run_all.py regenerates the tables and the tests pass" src="assets/demo/verify-light.gif" width="760">
+</picture>
+</p>
 
 ## At a glance
 
@@ -52,18 +78,18 @@ The **text of the article is deliberately not here** — scope and rationale in
 |---|---|
 | Capture date | 2026-08-13 (single day, both providers) |
 | Regions | IBM Cloud `br-sao` · AWS `sa-east-1` |
-| Currency / billing country | USD / `USA` on both sides (locked before capture) |
+| Currency and billing country | USD and `USA` on both sides (locked before capture) |
 | Horizon | 36 months, 730 hours per month |
-| Evidence | 46 JSON bodies + 4 HTML pages, hashes sealed |
-| Model | stdlib only; `matplotlib` only to redraw figures |
-| Tests | 61 |
+| Evidence | 46 JSON price records + 4 HTML pages, hashes sealed |
+| Model | standard library only; `matplotlib` only to redraw the figures |
+| Tests | 86 (three of them need `matplotlib` and are skipped without it) |
 
 ## Quick start
 
 ```bash
 git clone https://github.com/ulissesflores/block-storage-tco.git
 cd block-storage-tco
-python3 run_all.py                 # stdlib only
+python3 run_all.py                 # standard library only
 python3 run_all.py --figures       # also redraws the figures (pip install matplotlib)
 ```
 
@@ -71,12 +97,12 @@ Expected tail of the output:
 
 ```text
 === tests ===
-Ran 61 tests in 1.4s
+Ran 86 tests in 2.9s
 
-OK
+OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 121 files verified
+[OK] 172 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -84,74 +110,96 @@ OK
 [OK] every result regenerated, every test green, integrity verified
 ```
 
-Without `matplotlib` installed, Track 1 still passes and reports `OK (skipped=3)`: the three
-figure-geometry cases are the only ones that need it.
-
-The last two lines are the ones that matter: they are stage hashes of the study's **sealed
-provenance chain**, recomputed here from the published files. See [`PROVENANCE.md`](PROVENANCE.md).
+The two `sealed stage` lines are stage hashes of the study's **sealed provenance chain**, recomputed here from the
+published files. See [`PROVENANCE.md`](PROVENANCE.md).
 
 ## Results
 
 36-month total cost of ownership, sized to the specification of the twelve servers
 ([`output/tabelas/tco-resumo.csv`](output/tabelas/tco-resumo.csv)):
 
-| Phase | IBM Cloud (USD) | AWS (USD) | Gap (USD) | Gap (%) | Lower |
+| Phase | IBM Cloud (USD) | AWS (USD) | Gap (USD) | IBM costs more | Lower |
 |---|---:|---:|---:|---:|---|
-| 1 — lift-and-shift | 384,802.19 | 286,970.04 | 97,832.15 | 34.1% | AWS |
-| 2 — modernisation | 686,676.61 | 558,229.74 | 128,446.87 | 23.0% | AWS |
+| 1: lift-and-shift | 384,802.19 | 286,970.04 | 97,832.16 | 34.1% | AWS |
+| 2: modernisation | 686,676.61 | 558,229.74 | 128,446.87 | 23.0% | AWS |
 
 Where the gap comes from, phase 1 ([`output/tabelas/tco-por-item.csv`](output/tabelas/tco-por-item.csv)):
 
 | Cost item | IBM Cloud (USD) | AWS (USD) | Difference (USD) |
 |---|---:|---:|---:|
-| Block storage | 181,525.31 | 71,018.72 | **+110,506.59** |
+| **Block storage** | 181,525.31 | 71,018.72 | **+110,506.60** |
 | Compute | 115,526.88 | 118,874.95 | −3,348.07 |
 | Object storage | 38,432.38 | 52,483.60 | −14,051.22 |
 | Data transfer out | 39,912.54 | 33,177.60 | +6,734.94 |
 | Backup | 5,761.07 | 7,867.37 | −2,106.30 |
-| Network, IP and load balancer | 3,644.01 | 3,547.80 | +96.21 |
+| Network, IP, load balancer | 3,644.01 | 3,547.80 | +96.21 |
 
-And phase 2, where both clouds pay for the same number of data replicas — shares exceed 100% because the managed premium runs the other way
+Phase 2, where both clouds pay for the same number of compute replicas; shares add up to 100% and exceed it for block
+storage because the managed-service surcharge runs the other way
 ([`output/tabelas/decomposicao-do-gap.csv`](output/tabelas/decomposicao-do-gap.csv)):
 
 | Cost item | IBM Cloud (USD) | AWS (USD) | Difference (USD) | Share of gap |
 |---|---:|---:|---:|---:|
-| Block storage | 340,314.80 | 123,563.31 | **+216,751.50** | 168.7% |
-| Managed-service premium | 70,926.82 | 160,712.71 | −89,785.89 | −69.9% |
-| Compute | 192,486.68 | 186,065.91 | **+6,420.77** | 5.0% |
+| **Block storage** | 340,314.80 | 123,563.31 | **+216,751.50** | 168.7% |
+| Managed-service surcharge | 70,926.82 | 160,712.71 | −89,785.89 | −69.9% |
+| Compute | 192,486.68 | 186,065.91 | +6,420.77 | 5.0% |
 | Object storage | 38,432.38 | 52,483.60 | −14,051.22 | −10.9% |
-| Data transfer out | 39,912.54 | 33,177.60 | **+6,734.94** | 5.2% |
-| Backup | 2,186.56 | 0.00 | **+2,186.56** | 1.7% |
+| Data transfer out | 39,912.54 | 33,177.60 | +6,734.94 | 5.2% |
+| Backup | 2,186.56 | 0.00 | +2,186.56 | 1.7% |
+| Network, IP, load balancer | 1,500.98 | 1,182.60 | +318.38 | 0.2% |
+| AI layer | 915.84 | 1,044.00 | −128.16 | −0.1% |
 
 ![36-month TCO decomposed by cost item](output/figuras/figura-4-tco-empilhado.png)
 
-Two sizing methods were compared: **iso-specification** (match the vCPU and RAM of each existing
-server) and **iso-SLA** (add headroom until the 95th percentile of response time fits the 200 ms
-requirement). The queueing model derives the operating point instead of assuming it: ×1.50 is the
-smallest multiplier in the pre-registered grid whose p95 (166.26 ms) fits the target
-([`output/tabelas/filas-ponto-iso-sla.csv`](output/tabelas/filas-ponto-iso-sla.csv)). Across the
-whole grid the ranking never changes, but the size of the gap does — which is the point the study
-set out to measure.
+Two sizing methods were compared: **iso-specification** (match the vCPU and RAM of each existing server) and
+**iso-SLA** (add headroom until the estimated 95th percentile of response time fits the 200 ms requirement). The
+queueing model derives the operating point instead of assuming it: ×1.50 is the smallest multiplier in the
+pre-registered grid whose estimated p95 (166.26 ms) fits the target
+([`output/tabelas/filas-ponto-iso-sla.csv`](output/tabelas/filas-ponto-iso-sla.csv)). The percentile comes from a
+heavy-traffic approximation applied at a utilisation of 0.5, outside the regime it was derived for: read it as an
+illustration of where the operating point sits, not as a measured latency.
 
-## What is and isn't claimed
+## What is and is not claimed
 
-**Claimed.** The prices are real, public and captured on 2026-08-13 from the endpoints recorded in
-`data/precos/MANIFEST.md`. The arithmetic on top of them is deterministic and re-runnable. The
-verdict — AWS cheaper in both phases — holds at every point of the pre-registered grid.
+| Claimed (and tested) | Not claimed |
+|---|---|
+| The prices are real, public and were served on 2026-08-13 from the endpoints recorded in `data/precos/MANIFEST.md` | That any of them is the price today |
+| The arithmetic on top of them is deterministic and re-runnable: 16 of 16 tables are regenerated byte for byte | That the workload is real: arrival rate, service time and variation are declared assumptions about a fictional company |
+| AWS is cheaper in both phases at every point of the pre-registered sweep | That the percentage gap is stable: it moves with the sizing method, from 26.2% to 34.1% (phase 1) |
+| Block storage is larger than the whole gap in both phases | That a general-purpose disk everywhere would leave this true: see the sensitivity in [`output/tabelas/sensibilidade-cenarios.csv`](output/tabelas/sensibilidade-cenarios.csv) |
+| The plan was sealed before the first price, and every later change is a dated amendment | That the verdict "cannot be tuned": eight amendments were made after capture started, each disclosed with its effect |
+| The pre-registered break condition was evaluated as written (8 of 24 points exceed a 10% difference between sizing methods, all at ×2.5 and ×3.0) | That sizing never matters: between ×1.25 and ×2.00, including the operating point, the difference stays between 4.8% and 9.4% |
 
-**Not claimed.** The workload is **synthetic**: the arrival rate, service time and coefficients of
-variation are declared assumptions about a fictional company, not telemetry. Nothing here measures
-performance of either provider. A G/G/1 model per instance overstates waiting time against a pool
-sharing one queue; the same model is applied to both sides, so the comparison stands but the caveat
-is stated rather than left to be found. Availability statements are graduated: IBM's AI layer was
-**not declared for `br-sao` in the catalogue node consulted on 2026-08-13** — that is not a claim
-that it does not exist.
+**Frozen.** The IBM Cloud `/pricing` responses are not versioned by date, so a capture made today would return other
+numbers and could not be compared byte for byte. The 2026-08-13 records are frozen evidence: their hashes are sealed
+and `run_all.py` never overwrites them. The capture code is published so the path can be audited and re-run against
+today's catalogue, into a different directory.
 
-**Frozen.** The IBM Cloud `/pricing` responses are **not versioned by date**, so a capture made today
-would return different numbers and could not be compared byte for byte. The 2026-08-13 bodies are
-frozen evidence: their hashes are sealed, and `run_all.py` never overwrites them. The capture code is
-published so the path can be audited and re-run against today's catalogue — into a different
-directory, deliberately.
+## Known model limits
+
+An independent adversarial review of this repository (two model families, each finding re-run on a working copy) found
+places where the model is looser than the prose around it. None of them changes which provider is cheaper. The published
+numbers above are unchanged, because the release `v1.7.1` and its DOI must keep meaning what they meant; the table says
+how far each point could move the **gap**, one at a time, against the published baseline (97,832.16 in phase 1,
+128,446.87 in phase 2). These recomputations were done by hand on a copy and are **not** part of `run_all.py`.
+
+| Limit | Effect on the gap if corrected | AWS still cheaper |
+|---|---|---|
+| **IOPS parity.** `banco-1` and `banco-5` are sized on the provisioned-IOPS tier, a pairing decided in amendment 03, after the prices were captured; the sealed matrix names only `banco-4` and `app-4` for it. With both on general-purpose disks, the block line shrinks sharply. The sensitivity table covers `banco-1` only | phase 1: −87,667.81 (to 10,164.35); phase 2: −65,344.01 (to 63,102.86) | yes, both phases |
+| **DocumentDB storage billed three times.** The model multiplies consumed storage by the number of replicas; the AWS tariff is per consumed GB of a shared cluster volume | phase 2: +18,396.03 | yes |
+| **Stand-in RDS instance.** The reason recorded for pricing the cluster on a stand-in instance family is not supported by the captured file, which lists the multi-AZ readable-standby product for four sizes | phase 2: −13,718.16 | yes |
+| **Billed replicas.** Compute parity holds; disk does not (MongoDB 2 against 3, Redis 2 against 0). The README sentence about "the same number of billed data replicas" applies to compute | phase 2: +9,198.01 (MongoDB at 2) or −4,523.76 (Redis disk removed) | yes |
+| **gp3 allowance and monthly growth.** The free allowance is counted per volume instead of pooled across replicas, and the growing disk is priced at the quantities of month 0. The two errors nearly cancel | phase 1: −304.47 | yes |
+| **Backup and S3 tier.** Backup stays at its initial size while the disk grows; S3 crosses the 51,200 GB tier in month 32 | phase 1: −659.74 (backup), +23.75 (S3) | yes |
+| **SKU tie-break.** The code picks the cheapest SKU, then the smallest; the pre-registration says smallest first. Only ElastiCache changes | phase 2: −1,208.88 | yes |
+| **Managed-host unit.** The IBM monthly host price is inferred from per-hour and per-GB-month metrics; only MongoDB reconciles to 730 hours | phase 2: +2,606.20 | yes |
+| **Latency point.** The p95 at ×1.50 is a heavy-traffic approximation at utilisation 0.5; the per-instance demand is not declared in the inputs | not a cost | n/a |
+| **Break condition.** The pre-registered grid is 7 utilisations × 4 variation values × 7 multipliers; the evaluator iterates 24 phase, multiplier and provider comparisons | not a cost | n/a |
+
+What this means for a reader: the direction of the result survives every item above taken alone; the **size** of the
+gap, and above all the claim that block storage alone is larger than the gap, depends on the IOPS pairing. Items were
+also found in the capture tooling: the manifest's minimum-evidence gate can print a pass with evidence missing, and the
+capture scripts do not isolate a new snapshot from the frozen one. They do not touch the published tables.
 
 ## Integrity
 
@@ -159,12 +207,17 @@ Two independent seals, described in full in [`PROVENANCE.md`](PROVENANCE.md):
 
 ```bash
 python3 make_provenance.py --verify      # this tree matches its own checksums
-sha256sum -c checksums.sha256            # or the plain-text digest list
+shasum -a 256 -c checksums.sha256        # or the plain-text digest list
 ```
 
-The same command recomputes **two stages of the study's sealed chain** from the files published
-here — the frozen environment and the captured price bodies — and compares them with the values
-folded into ROOT `d364fabf…`. A single changed byte in `data/` breaks the match.
+- **Tree seal** (`tree_hash`): an RFC 6962 Merkle root over every published file (`172` files). The terminal
+  recordings in `assets/demo/` print this seal, so they are kept outside it.
+- **Bridge to the sealed chain**: two stages of the study's hash chain, the frozen environment and the 46 JSON price
+  records, are recomputed here from the published files and compared with the sealed values (last run
+  `20260816-premio-isolado-v31`, ROOT `30970fff…`). The four HTML pages and every other file are covered by the tree
+  seal only; the stages that hold unpublished files cannot be recomputed here.
+- **Seal history.** The tree seal of the release `v1.7.1` that the DOI points to is recorded in
+  [`docs/seal-history.json`](docs/seal-history.json), with the reason the current seal differs.
 
 ## Layout
 
@@ -173,17 +226,26 @@ run_all.py             single entry point: rebuild -> test -> verify
 make_provenance.py     fresh checksums + bridge to the sealed chain
 src/                   capture (IBM, AWS), catalogue, cost model, queueing model, figures
 configs/               case, load assumptions, technical design, amendments, chain stages
-data/precos/api/       43 raw JSON bodies (versioned API path)
+data/precos/api/       43 JSON price records (versioned API path)
 data/precos/manual/    3 price tables extracted from public pages
-data/evidencia/        4 raw HTML pages, hashed, kept as evidence of what was served
+data/evidencia/        4 saved HTML pages, hashed, kept as evidence of what was served
 output/tabelas/        16 CSV files, all regenerated by the published code
-output/figuras/        5 figures, redrawn deterministically
-tests/                 61 tests: published numbers, laws, determinism, integrity
+output/figuras/        5 figures, redrawn by `--figures` (same pixels; the bytes depend on the font stack)
+assets/                README banner, finding cards, chart and demo recording (generated by code)
+docs/                  decisions (adr/) and the chain ledger
+tests/                 86 tests: published numbers, laws, determinism, integrity, README numbers
 ```
+
+## Contributing, security, license
+
+[CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) (report
+vulnerabilities privately) · code under [Apache-2.0](LICENSES/Apache-2.0.txt), data and documentation under
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt); see [`NOTICE`](NOTICE) for the provider terms that apply to the captured price
+records.
 
 ## Author
 
-**Carlos Ulisses Flores**
+**Carlos Ulisses Flores**, Codex Hash Research Laboratory
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
@@ -203,31 +265,23 @@ tests/                 61 tests: published numbers, laws, determinism, integrity
 }
 ```
 
-The DOI above is the **concept DOI**: it always resolves to the latest version. To pin the exact
-contents you read, cite the version DOI of that release instead — it is listed on the Zenodo record.
-Machine-readable metadata: [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
+The DOI above is the **concept DOI**: it always resolves to the latest version. To pin the exact contents you read,
+cite the version DOI of that release instead; it is listed on the Zenodo record. Machine-readable metadata:
+[`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
 
-> **Why the tag and `main` differ by one commit.** Zenodo mints a version DOI *from* the GitHub
-> release, so the tagged tree cannot contain its own version DOI — it does not exist yet when the
-> tag is cut. Each release is therefore followed by a single backfill commit on `main` that records
-> the freshly minted identifier in `CITATION.cff`. The difference is expected and touches metadata
-> only: no result, evidence or hash changes.
-
-## License
-
-Code under [Apache-2.0](LICENSES/Apache-2.0.txt); data, figures and documentation under
-[CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [`NOTICE`](NOTICE) for the provider terms that apply to
-the captured price bodies.
+> **Why the tag and `main` differ.** Zenodo mints a version DOI *from* the GitHub release, so the tagged tree cannot
+> contain its own version DOI. Each release is followed by a backfill commit that records the freshly minted
+> identifier in `CITATION.cff`; that changes the metadata digest and nothing else in the results or the evidence.
 
 ## References
 
-- IBM Cloud Global Catalog API — <https://globalcatalog.cloud.ibm.com/api/v1>
-- AWS Price List Bulk API — <https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json>
-- Kingman, J. F. C. (1961). The single server queue in heavy traffic. *Mathematical Proceedings of
-  the Cambridge Philosophical Society*, 57(4), 902–904. <https://doi.org/10.1017/S0305004100036094>
-- Kingman, J. F. C. (1962). On queues in heavy traffic. *Journal of the Royal Statistical Society:
-  Series B*, 24(2), 383–392. <https://doi.org/10.1111/j.2517-6161.1962.tb00465.x>
+- IBM Cloud Global Catalog API: <https://globalcatalog.cloud.ibm.com/api/v1>
+- AWS Price List Bulk API: <https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json>
+- Kingman, J. F. C. (1961). The single server queue in heavy traffic. *Mathematical Proceedings of the Cambridge
+  Philosophical Society*, 57(4), 902–904. <https://doi.org/10.1017/S0305004100036094>
+- Kingman, J. F. C. (1962). On queues in heavy traffic. *Journal of the Royal Statistical Society: Series B*, 24(2),
+  383–392. <https://doi.org/10.1111/j.2517-6161.1962.tb00465.x>
 - Laurie, B., Langley, A., & Kasper, E. (2013). *Certificate Transparency* (RFC 6962).
   <https://doi.org/10.17487/RFC6962>
-- Haber, S., & Stornetta, W. S. (1991). How to time-stamp a digital document. *Journal of
-  Cryptology*, 3(2), 99–111. <https://doi.org/10.1007/BF00196791>
+- Haber, S., & Stornetta, W. S. (1991). How to time-stamp a digital document. *Journal of Cryptology*, 3(2), 99–111.
+  <https://doi.org/10.1007/BF00196791>
