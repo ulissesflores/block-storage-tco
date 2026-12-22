@@ -1,0 +1,33 @@
+{
+  "gap": {
+    "1/compute": -3348.072,
+    "1/bloco": 110506.5956,
+    "1/objeto": -14051.2202,
+    "1/egress": 6734.9422,
+    "1/licencas": 0.0,
+    "1/premio-gerenciado": 0.0,
+    "1/backup": -2106.2984,
+    "1/suporte": 0.0,
+    "1/rede-ip-balanceador": 96.2089,
+    "1/observabilidade": 0.0,
+    "1/ia": 0.0,
+    "2/compute": 6420.765,
+    "2/bloco": 216751.4952,
+    "2/objeto": -14051.2202,
+    "2/egress": 6734.9422,
+    "2/licencas": 0.0,
+    "2/premio-gerenciado": -89785.8907,
+    "2/backup": 2186.5587,
+    "2/suporte": 0.0,
+    "2/rede-ip-balanceador": 318.38,
+    "2/observabilidade": 0.0,
+    "2/ia": -128.16
+  },
+  "total_gap": {
+    "1": 97832.16,
+    "2": 128446.87
+  },
+  "sweep_points": 14,
+  "sweep_same_winner": 14,
+  "tests": 86
+}

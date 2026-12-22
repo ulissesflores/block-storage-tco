@@ -4,7 +4,7 @@
 
 | Kind | Covers | Proves | Does **not** prove |
 |---|---|---|---|
-| **Frozen evidence** | `data/precos/**` (46 JSON bodies) and `data/evidencia/**` (4 HTML pages) | that these bytes are the bytes served on 2026-08-13, unaltered since | that the same request today returns the same bytes |
+| **Frozen evidence** | `data/precos/**` (46 JSON bodies) and `data/evidencia/**` (4 HTML pages) | that these bytes are unaltered since they were sealed (the hashes do not prove what the provider served) | that the same request today returns the same bytes |
 | **Reproducible derivation** | everything computed from the frozen evidence: 16 CSV files and 5 figures | that the published code, run on the published evidence, yields the published artefacts | anything about the providers' current prices |
 
 Conflating the two is the usual way a repository over-claims. The IBM Cloud `/pricing` endpoint is

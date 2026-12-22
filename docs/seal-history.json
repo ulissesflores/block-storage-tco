@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "about": "Tree seals (RFC 6962 Merkle root over every published file) that earlier states of this repository carried. The seal in force is the one in provenance.json. The bridge to the sealed chain (environment and data stages) is identical in all of them.",
+  "bridge": {
+    "environment": "e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d",
+    "data": "d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95"
+  },
+  "seals": [
+    {
+      "state": "release v1.7.1 (the version the DOI points to)",
+      "git_tag": "v1.7.1",
+      "commit": "c7ad648bb58177c3a1d9c2e91ec217b6392e661b",
+      "files": 122,
+      "tree_hash": "a1b144825ffda45f11c88f3d063df977862e4cb505400ea8ba105918c47811bb",
+      "how_to_check": "git checkout v1.7.1 && python3 make_provenance.py --verify"
+    },
+    {
+      "state": "main after the version DOI was recorded in CITATION.cff",
+      "commit": "ae5e00e5087c1114023b7087081fb047c8c051cd",
+      "files": 122,
+      "tree_hash": "5341f6471590f82176efd93c86359a7471bc2510304fc623fad875e5074de64a",
+      "how_to_check": "git checkout ae5e00e && python3 make_provenance.py --verify"
+    }
+  ],
+  "why_the_seal_changed": "The tree seal covers every published file, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it."
+}

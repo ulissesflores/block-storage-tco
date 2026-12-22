@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Dependabot: proposes updates of the pinned GitHub Actions and of the Python requirements.
+#
+# Updates arrive as pull requests and change nothing by themselves; a sealed or released environment
+# only changes in a deliberate new version of this repository.
+#
+# Author: Carlos Ulisses Flores (Codex Hash Ltda.), ORCID 0000-0002-6034-7765.
+# Repository: https://github.com/ulissesflores/block-storage-tco
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly

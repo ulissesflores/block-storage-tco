@@ -47,14 +47,14 @@ interest in being.
 ### Consequences accepted
 
 1. **The code published here is not bit-identical to the code that produced the sealed results.**
-   Thirteen files differ, each listed in `PROVENANCE.md` with both digests and a reason. The identity
+   Fourteen files differ, each listed in `PROVENANCE.md` with both digests and a reason. The identity
    claim is therefore made over `data/` — where it holds exactly — and never over `src/`.
 2. **The `User-Agent` divergence is the sharpest case and is stated first.** The header actually sent
    on 2026-08-13 carried the course identifier; the public copy renames it. Anyone re-running the
    capture sends a different header than the one that produced the frozen bodies. That is a real
    difference, it is declared, and it is the reason the byte-for-byte claim is scoped to the captured
    bodies rather than to the capture client.
-3. **The public test suite is smaller than the internal one.** 24 cases were dropped because they
+3. **The public test suite is smaller than the internal one.** 25 cases were dropped because they
    assert properties of artefacts that are not published — the article text, its rendered tables, its
    captions. Nineteen new cases were added that only make sense here: the integrity layer and the
    headline numbers of the README. What remains covers every number this repository publishes.
