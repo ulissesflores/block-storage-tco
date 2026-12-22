@@ -41,8 +41,9 @@ RAIZ = Path(__file__).resolve().parent
 LEAF = b"\x00"
 NODE = b"\x01"
 
-#: Stage hashes sealed by the study's internal chain, run
-#: ``20260816-conteudo-r4-v26`` (ROOT ``d364fabf…``, chain head ``5507e814…``).
+#: Stage hashes sealed by the study's internal chain. They are identical in every run from
+#: ``20260813-emenda02-objeto`` to the last one, ``20260816-premio-isolado-v31`` (ROOT
+#: ``30970fff…``, chain head ``1d36b95d…``; see ``docs/chain-ledger.tsv``).
 #: Only the stages whose files are published byte for byte are listed — the others
 #: cannot be recomputed from this repository and are therefore not asserted here.
 SELO_INTERNO = {
@@ -63,6 +64,10 @@ SELO_INTERNO = {
 #: (``.profile`` is git-ignored, so hashing it would make a fresh clone fail to verify).
 IGNORAR = {".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".DS_Store",
            ".profile", "checksums.sha256", "provenance.json"}
+
+#: Path prefixes kept out of the seal: the terminal recordings of the README print this very
+#: seal, so they cannot be inside it (a circular dependency). They are recorded last.
+IGNORAR_PREFIXOS = ("assets/demo/",)
 
 
 def sha256_file(caminho: Path) -> str:
@@ -157,7 +162,9 @@ def arquivos(raiz: Path = RAIZ) -> list[Path]:
     """
     saida = []
     for p in sorted(raiz.rglob("*")):
-        if p.is_file() and not any(parte in IGNORAR for parte in p.parts):
+        rel = p.relative_to(raiz).as_posix()
+        if (p.is_file() and not any(parte in IGNORAR for parte in p.parts)
+                and not rel.startswith(IGNORAR_PREFIXOS)):
             saida.append(p)
     return saida
 
@@ -212,9 +219,9 @@ def construir(raiz: Path = RAIZ) -> dict:
         "nfiles": len(pares),
         "tree_hash": tree_hash(pares),
         "sealed_chain": {
-            "run_id": "20260816-conteudo-r4-v26",
-            "root": "d364fabf30d3e0a3c827c70e1903417e83b9df2c3b35460662565ba91b68bdcf",
-            "chain_head": "5507e814f37258d553202062f685cbeb6b0836c9ecee7be6470ef3db4458c34e",
+            "run_id": "20260816-premio-isolado-v31",
+            "root": "30970fff787e4afd117f8b52085f2c37825803977d6e64bf1d49a6da641bde52",
+            "chain_head": "1d36b95d254130397cdd1aab2b5f495e80ae0646a1acc8532e0aadef19aeff62",
             "stages_verifiable_here": ponte,
         },
         "files": dict(pares),
@@ -242,6 +249,39 @@ def escrever(raiz: Path = RAIZ) -> dict:
     return rec
 
 
+def _conferir_checksums(raiz: Path, atual: dict[str, str]) -> list[str]:
+    """Check the plain-text digest list against the tree, independently of ``provenance.json``.
+
+    Parameters
+    ----------
+    raiz : Path
+        Repository root.
+    atual : dict
+        Fresh path -> SHA-256 map of the published tree.
+
+    Returns
+    -------
+    list of str
+        Problems found; empty means ``checksums.sha256`` lists exactly the published files.
+    """
+    caminho = raiz / "checksums.sha256"
+    if not caminho.is_file():
+        return ["missing file: checksums.sha256"]
+    listado = {}
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
+        digest, _, nome = linha.partition("  ")
+        listado[nome] = digest
+    problemas = []
+    for nome in sorted(set(listado) | set(atual)):
+        if nome not in atual:
+            problemas.append(f"checksums.sha256 lists a missing file: {nome}")
+        elif nome not in listado:
+            problemas.append(f"checksums.sha256 does not list: {nome}")
+        elif listado[nome] != atual[nome]:
+            problemas.append(f"checksums.sha256 digest differs: {nome}")
+    return problemas
+
+
 def conferir(raiz: Path = RAIZ) -> list[str]:
     """Recompute everything and report every mismatch found.
 
@@ -267,6 +307,7 @@ def conferir(raiz: Path = RAIZ) -> list[str]:
         problemas.append(f"untracked file: {caminho}")
     if atual["tree_hash"] != gravado["tree_hash"]:
         problemas.append(f"tree_hash drift: {gravado['tree_hash']} -> {atual['tree_hash']}")
+    problemas += _conferir_checksums(raiz, atual["files"])
     for nome, ponte in atual["sealed_chain"]["stages_verifiable_here"].items():
         if not ponte["match"]:
             problemas.append(f"sealed stage '{nome}' does not match: "

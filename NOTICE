@@ -12,8 +12,9 @@ THIRD-PARTY CONTENT
 -------------------
 data/precos/ and data/evidencia/ contain responses served by IBM Corporation and
 Amazon Web Services, Inc. from their public, unauthenticated pricing endpoints and
-public product pages on 2026-08-13. They are reproduced verbatim as evidence for the
-figures published here, under the terms that govern quotation of public factual
+public product pages on 2026-08-13. They are reproduced as served (the AWS offer files
+are reduced to the products that were queried, with the SHA-256 of the complete file
+recorded beside them) as evidence for the figures published here, under the terms that govern quotation of public factual
 material; no ownership over them is claimed and no endorsement by either provider is
 implied. Prices are those served on the capture date and are not current. "IBM",
 "IBM Cloud", "AWS" and "Amazon Web Services" are trademarks of their respective

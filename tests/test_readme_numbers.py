@@ -1,6 +1,6 @@
 """Every number printed in ``README.md`` is an assertion here.
 
-The rule of the house is that a published number is a test case: if the model, the
+The rule of this repository is that a published number is a test case: if the model, the
 prices or the code change, this file fails and the README is what gets corrected — never
 the other way round. The numbers below are typed from the README on purpose; they are
 compared against the CSV files that ``run_all.py`` regenerates from the frozen price

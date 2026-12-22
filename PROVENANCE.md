@@ -31,15 +31,15 @@ because they are the ones that could not be faked after the fact:
 |---|---|
 | The **pre-registration was sealed before any price existed** | in run `20260813-pre-captura`, `stage_data` is `e3b0c442…`, which is SHA-256 of the empty input — the data stage was an empty tree, while `stage_prereg` was already populated |
 | The **results came after the data**, never the reverse | `stage_scores` stays `e3b0c442…` (empty) for the first eight runs, and only becomes non-empty in `20260813-e5-tco` |
-| The **captured prices were never touched again** | `stage_data` is `d1221100…` in `20260813-emenda02-objeto` and in every one of the twenty-four runs that follow, up to the head |
+| The **captured prices were never touched again** | `stage_data` is `d1221100…` in `20260813-emenda02-objeto` and in every one of the thirty-four runs that follow, up to the head |
 
 Head of the chain at the time of publication:
 
 | Field | Value |
 |---|---|
-| Run | `20260816-conteudo-r4-v26` |
-| ROOT | `d364fabf30d3e0a3c827c70e1903417e83b9df2c3b35460662565ba91b68bdcf` |
-| `chain_head` | `5507e814f37258d553202062f685cbeb6b0836c9ecee7be6470ef3db4458c34e` |
+| Run | `20260816-premio-isolado-v31` |
+| ROOT | `30970fff787e4afd117f8b52085f2c37825803977d6e64bf1d49a6da641bde52` |
+| `chain_head` | `1d36b95d254130397cdd1aab2b5f495e80ae0646a1acc8532e0aadef19aeff62` |
 | `stage_environment` | `e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d` |
 | `stage_data` | `d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95` |
 
@@ -96,7 +96,7 @@ succeed.
 ## 4. Divergences: what is not byte-identical to the sealed copy, and why
 
 Of the 97 files carried over from the sealed working tree, **83 are byte-identical** and **14 are
-not**. Every one of the thirteen is listed here with both digests, and the machine-readable form is
+not**. Every one of the fourteen is listed here with both digests, and the machine-readable form is
 [`divergences.tsv`](divergences.tsv). All 46 captured price bodies and all 4 raw HTML evidence files
 are in the byte-identical group; **no captured evidence was edited**.
 
@@ -105,16 +105,17 @@ are in the byte-identical group; **no captured evidence was edited**.
 | `src/capture_prices.py` | `666e8c068918…` | `6ba17f308fc1…` | the `User-Agent` actually sent on 2026-08-13 carried the course identifier; the public copy renames it. This is precisely why the byte-for-byte identity claim is made over `data/` and not over `src/` |
 | `src/run_capture.py` | `69e754769371…` | `a05e288fb4ba…` | course identifier removed from the manifest heading it writes; the published `MANIFEST.md` follows |
 | `src/filas.py` | `9c56c83d958b…` | `81498a388109…` | course identifier removed from a command-line description string |
-| `src/tco.py` | `cc50a36c87c4…` | `b735cce88ebc…` | idem |
-| `src/figuras.py` | `1bb94162bb45…` | `f4c860e5b243…` | same string, plus two more edits: the docstring reference to the institution's style manual was made generic, and the `legendas()` function was dropped — figure captions are paragraphs of the article body, which is not published. The figures themselves are published and redraw identically |
+| `src/tco.py` | `eab0a2f1dba8…` | `f27e060f7662…` | idem |
+| `src/figuras.py` | `e3f4eaa83ad2…` | `f4c860e5b243…` | same string, plus two more edits: the docstring reference to the institution's style manual was made generic, and the `legendas()` function was dropped — figure captions are paragraphs of the article body, which is not published. The figures themselves are published and redraw identically |
 | `configs/caso-xyz.json` | `cfc4d1cdd502…` | `27e4649317c6…` | absolute path removed; the short prose labels were rendered in English so the assignment text is not redistributed. **Every numeric field is identical**, and the sizing code reads only the numeric fields |
 | `configs/projeto-tecnico.json` | `430dced8403b…` | `b8aa7c8b5517…` | the account-security plan was dropped: it is prose from the article body and no published module reads it |
 | `configs/stages.json` | `8a43d9de04f9…` | `0ffe780e7e82…` | a note citing the internal state document was rewritten |
 | `configs/emenda-01-…json` | `a4ea5e25fdb1…` | `9305e7dcd326…` | reference to the internal state document removed |
+| `configs/emenda-04-…json` | `6d1f373df1e3…` | `a30d5c7ee013…` | course identifier removed from a citation of the institution's internal style manual; the rule it cites is the one governing table and figure captions |
 | `configs/emenda-05-…json` | `fe677ef77131…` | `cd661bdf5357…` | idem |
 | `data/precos/MANIFEST.md` | `4a41bfa3e8ef…` | `d3199a4429fb…` | heading only; regenerate it with `python3 src/run_capture.py --manifesto` |
-| `tests/test_tco.py` | `bff7e1ed09e4…` | `ea5d9d3c3a14…` | 5 cases removed — they assert over the article text and over a rendered body table, neither published |
-| `tests/test_e7.py` | `7a96a9c775a3…` | `1b84f18cc43e…` | 19 cases removed — they depend on the table generator (not published) or read the figure captions |
+| `tests/test_tco.py` | `8ea7e772f756…` | `49360bfbf0cf…` | 5 cases removed — they assert over the article text and over a rendered body table, neither published |
+| `tests/test_e7.py` | `b1ed0018aa5a…` | `d5873ddc1286…` | 19 cases removed — they depend on the table generator (not published) or read the figure captions |
 
 Four executable files were **added** here and have no sealed counterpart — `run_all.py`,
 `make_provenance.py`, `tests/test_provenance.py` and `tests/test_readme_numbers.py` — the public
@@ -156,6 +157,14 @@ python3 -m unittest discover -s tests           # every published number is asse
 python3 run_all.py --figures                   # rebuild everything, then verify again
 git log --format='%H %ad %s' --date=short       # the history of this repository itself
 ```
+
+## 7. Seal history
+
+The tree seal covers every published file, so it changes whenever one changes. The seals of earlier states, with the
+commit to check each out, are in [`docs/seal-history.json`](docs/seal-history.json); the reason the current seal
+differs from the one of `v1.7.1` is [ADR-003](docs/adr/ADR-003-resealing-the-tree-and-keeping-the-v1-7-1-seal.md). The two
+stages bridged to the sealed chain are identical in every state: they cover `env.json` and `data/precos/**/*.json`
+only, and neither moved. The terminal recordings in `assets/demo/` print the seal and are kept outside it.
 
 ---
 

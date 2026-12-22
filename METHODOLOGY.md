@@ -23,7 +23,7 @@ Every price in this repository carries an evidence class, declared line by line 
 
 | Class | What it means | Where it applies |
 |---|---|---|
-| `api-versionada` | fetched from a public API, response body saved verbatim | AWS offer files (versioned by date); IBM Cloud Global Catalog |
+| `api-versionada` | fetched from a public API, response body saved as served (AWS offer files reduced to the queried products, with the SHA-256 of the complete file recorded) | AWS offer files (versioned by date); IBM Cloud Global Catalog |
 | `pagina-publica` | extracted by rule from a public page whose raw HTML is saved and hashed | IBM watsonx.ai and Cloud Object Storage product pages |
 
 ### 2.1 The three-hop traversal of the IBM catalogue
@@ -51,7 +51,7 @@ recorded in `configs/emenda-01-2026-08-13.json`; amendments are dated and append
 
 ### 2.2 Currency and billing country, locked before capture
 
-A single captured body carries the same SKU in twenty-nine billing countries and fourteen
+A single captured body carries the same SKU in twenty-nine billing countries and sixteen
 currencies. In the file cited above, `part-is.instance-hours-bxf-4x16` is served as **USD 0.266**
 for country `USA` and **BRL 1.4763** for country `BRA` — the same hour of the same machine. Without
 a lock, a spreadsheet would add dollars to reais and every consistency check would still pass. The
