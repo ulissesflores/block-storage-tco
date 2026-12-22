@@ -15,6 +15,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![pruebas: 86](https://img.shields.io/badge/pruebas-86_passing-0f766e)
 ![precios capturados el 2026-08-13](https://img.shields.io/badge/precios%20capturados-2026--08--13-c2410c)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
 </div>
 
@@ -101,7 +102,7 @@ Ran 86 tests in 2.9s
 OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 175 files verified
+[OK] 177 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -216,7 +217,7 @@ python3 make_provenance.py --verify      # este árbol coincide con sus propios 
 shasum -a 256 -c checksums.sha256        # o la lista de digests en texto plano
 ```
 
-- **Sello del árbol** (`tree_hash`): raíz de Merkle RFC 6962 sobre cada archivo publicado (`175` archivos). Las
+- **Sello del árbol** (`tree_hash`): raíz de Merkle RFC 6962 sobre cada archivo publicado (`177` archivos). Las
   grabaciones de terminal de `assets/demo/` imprimen ese sello, por eso quedan fuera de él.
 - **Puente a la cadena sellada**: dos etapas de la cadena de hashes del estudio, el entorno congelado y los 46 registros
   JSON de precio, se recalculan aquí a partir de los archivos publicados y se comparan con los valores sellados (última

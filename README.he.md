@@ -15,6 +15,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![בדיקות: 86](https://img.shields.io/badge/tests-86_passing-0f766e)
 ![מחירים שנלכדו ב-2026-08-13](https://img.shields.io/badge/prices%20captured-2026--08--13-c2410c)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
 </div>
 
@@ -104,7 +105,7 @@ Ran 86 tests in 2.9s
 OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 175 files verified
+[OK] 177 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -221,7 +222,7 @@ python3 make_provenance.py --verify      # העץ הזה תואם את סכומ�
 shasum -a 256 -c checksums.sha256        # או רשימת הגיבובים בטקסט פשוט
 ```
 
-- **חותם העץ** (`tree_hash`): שורש מרקל לפי RFC 6962 על כל קובץ שפורסם (`175` קבצים). הקלטות המסוף ב-`assets/demo/`
+- **חותם העץ** (`tree_hash`): שורש מרקל לפי RFC 6962 על כל קובץ שפורסם (`177` קבצים). הקלטות המסוף ב-`assets/demo/`
   מדפיסות את החותם הזה, ולכן הן מחוצה לו.
 - **גשר לשרשרת החתומה**: שני שלבים בשרשרת הגיבובים של המחקר, הסביבה הקפואה ו-46 רשומות המחיר ב-JSON, מחושבים כאן מחדש
   מהקבצים שפורסמו ומושווים לערכים החתומים (הרצה אחרונה `20260816-premio-isolado-v31`, ROOT `30970fff…`). ארבעת דפי ה-HTML
