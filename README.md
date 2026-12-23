@@ -21,12 +21,12 @@
 
 > [!IMPORTANT]
 > **Finding.** For a twelve-server migration priced in São Paulo on **13 August 2026**, AWS is cheaper than IBM Cloud in
-> both phases.
-> In phase 1 the gap is **USD 97,832.16 over 36 months**, with faster disks (10 IOPS per GB) on four of the
-> twelve servers. The sealed plan contradicts itself on two of the four: its server mapping gives them faster disks, its
-> parity matrix does not. An amendment made after the prices were captured recorded the conflict and kept the faster disks,
-> with the same target on both clouds. With general-purpose disks on those two, the gap falls to **USD 10,164.35**. In a
-> sensitivity test with a target of 3 IOPS per GB on all twelve, IBM Cloud is **USD 25,669.61** cheaper (see Known model limits).
+> both phases. In phase 1 the gap is **USD 97,832.16 over 36 months**, with a higher disk target (10 IOPS per GB) on
+> four of the twelve servers. The sealed plan contradicts itself on two of the four: its server mapping gives them the
+> higher target, but its parity matrix does not. An amendment made after the prices were captured recorded the conflict
+> and kept the higher target, the same on both clouds. With general-purpose disks on those two, the gap falls to **USD
+> 10,164.35**. In a sensitivity test with a target of 3 IOPS per GB on all twelve, IBM Cloud is **USD 25,669.61**
+> cheaper (see Known model limits).
 
 > [!WARNING]
 > **Prices are a photograph, not a price list.** Every price here was served on **2026-08-13** and is not today's price.
@@ -35,7 +35,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="110,507 USD, block-storage difference over 36 months (phase 1); 97,832 USD, total gap between the providers (phase 1); 10,164 USD, phase 1 gap with general-purpose disks on two database servers; −25,670 USD, sensitivity test: phase 1 with general-purpose disks; IBM Cloud is cheaper" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="110,507 USD, block-storage difference over 36 months (phase 1); 97,832 USD, total gap between the providers (phase 1); 10,164 USD, phase 1 gap with general-purpose disks on two database servers; −25,670 USD, sensitivity test: phase 1 with general-purpose disks on all servers; IBM is cheaper" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 This repository is the **evidence and computation** behind a case study on migrating an on-premises estate to public
