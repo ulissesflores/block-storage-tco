@@ -203,7 +203,7 @@ class TestOReadmeNaoDivergeDosCSV(unittest.TestCase):
 
     def test_a_contagem_de_testes_do_badge_confere(self) -> None:
         readme = (RAIZ / "README.md").read_text(encoding="utf-8")
-        badge = re.search(r"tests-(\d+)_passing", readme)
+        badge = re.search(r"tests-(\d+)-", readme)
         self.assertIsNotNone(badge)
         total = sum(len(re.findall(r"^    def test", p.read_text(encoding="utf-8"), re.M))
                     for p in sorted((RAIZ / "tests").glob("test_*.py")))

@@ -164,7 +164,7 @@ class TestReadmes(unittest.TestCase):
         prov = json.loads((RAIZ / "provenance.json").read_text(encoding="utf-8"))
         for nome in LANGS.values():
             texto = (RAIZ / nome).read_text(encoding="utf-8")
-            self.assertIn(f"-{f['tests']}_passing-", texto, nome)
+            self.assertIn(f"-{f['tests']}-", texto, nome)
             self.assertIn(str(prov["nfiles"]), texto, nome)
 
     def test_numero_velho_da_v1_6_nao_volta(self) -> None:

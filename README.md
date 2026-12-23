@@ -13,7 +13,7 @@
 ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-0f766e)
 ![docs and derived outputs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20outputs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![tests: 99](https://img.shields.io/badge/tests-99_passing-0f766e)
+![tests: 99](https://img.shields.io/badge/tests-99-0f766e)
 ![prices captured 2026-08-13](https://img.shields.io/badge/prices%20captured-2026--08--13-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
@@ -22,12 +22,9 @@
 > [!IMPORTANT]
 > **Finding.** For a twelve-server migration priced in São Paulo on **13 August 2026**, AWS is cheaper than IBM Cloud in
 > both phases. In phase 1 the gap is **USD 97,832.16 over 36 months**, and block storage alone differs by
-> **USD 110,506.60**. The result depends on disk performance: the design gives four of
-> the twelve servers disks of 10 IOPS per GB. In a sensitivity test with general-purpose disks (3 IOPS per GB) on all twelve,
-> phase 1 reverses and IBM Cloud is **USD 25,669.61** cheaper. That test departs from the design, which specifies
-> provisioned IOPS for two servers with a high-throughput requirement, so it is not a second result (see Known model limits).
-
-
+> **USD 110,506.60**. The result depends on disk performance. In a sensitivity test
+> with 3 IOPS per GB on the twelve servers, below what the design specifies for `banco-4` and `app-4`, phase 1 reverses and
+> IBM Cloud is **USD 25,669.61** cheaper (see Known model limits).
 
 > [!WARNING]
 > **Prices are a photograph, not a price list.** Every price here was served on **2026-08-13** and is not today's price.

@@ -13,7 +13,7 @@
 ![código: Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-Apache--2.0-0f766e)
 ![documentação e saídas derivadas: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20outputs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![testes: 99](https://img.shields.io/badge/testes-99_passing-0f766e)
+![testes: 99](https://img.shields.io/badge/testes-99-0f766e)
 ![preços capturados em 2026-08-13](https://img.shields.io/badge/pre%C3%A7os%20capturados-2026--08--13-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
@@ -22,12 +22,9 @@
 > [!IMPORTANT]
 > **Achado.** Para uma migração de doze servidores precificada em São Paulo em **13 de agosto de 2026**, a AWS é mais barata
 > que a IBM Cloud nas duas fases. Na fase 1 a diferença é de **USD 97.832,16 em 36 meses**, e só o armazenamento em bloco
-> difere em **USD 110.506,60**. O resultado depende do desempenho de disco: o projeto dá a quatro dos doze
-> servidores discos de 10 IOPS por GB. Num teste de sensibilidade com discos de uso geral (3 IOPS por GB) nos doze, a fase 1
-> se inverte e a IBM Cloud fica **USD 25.669,61** mais barata. Esse teste se afasta do projeto, que
-> especifica IOPS provisionadas para dois servidores com exigência de alta vazão, então não é um segundo resultado (veja os limites conhecidos do modelo).
-
-
+> difere em **USD 110.506,60**. O resultado depende do desempenho de disco. Num teste de
+> sensibilidade com 3 IOPS por GB nos doze servidores, abaixo do que o projeto especifica para `banco-4` e `app-4`, a fase 1
+> se inverte e a IBM Cloud fica **USD 25.669,61** mais barata (veja os limites conhecidos do modelo).
 
 > [!WARNING]
 > **Preço é uma foto, não uma tabela de preços.** Todos os preços aqui foram servidos em **2026-08-13** e não são os de hoje.
@@ -201,7 +198,7 @@ publicada (97.832,16 na fase 1, 128.446,87 na fase 2). `tests/test_known_limits.
 | **Ponto de latência.** O p95 em ×1,50 é uma aproximação de tráfego pesado a uma utilização de 0,5; a demanda por instância não está declarada nas entradas | não é custo | n/a |
 | **Condição de ruptura.** A grade pré-registrada é 7 utilizações × 4 valores de variação × 7 multiplicadores; o avaliador itera 24 comparações de fase, multiplicador e provedor | não é custo | n/a |
 
-O que isso significa para quem lê: a AWS segue mais barata em cada correção calculada isoladamente; o teste de sensibilidade com alvo de 3 IOPS por GB inverte a fase 1. As correções da fase 1 aplicadas juntas (paridade de IOPS, cota e crescimento do gp3, backup e S3) deixam uma diferença de 8.519,26, antes do NAT Gateway que o desenho prevê e o modelo não precifica. O **tamanho** da diferença e, na fase 1, a direção dela dependem do desempenho de disco suposto. Também foram achados itens na ferramenta de captura: a verificação de evidência mínima do manifesto pode indicar
+O que isso significa para quem lê: a AWS segue mais barata em cada correção calculada isoladamente; o teste de sensibilidade com alvo de 3 IOPS por GB inverte a fase 1. As correções da fase 1 aplicadas juntas (paridade de IOPS, cota e crescimento do gp3, backup e S3) deixam uma diferença de 8.519,26, antes do NAT Gateway que o desenho prevê e o modelo não precifica. O **tamanho** da diferença e, na fase 1, a direção dela dependem do desempenho de disco suposto. Também foram encontrados problemas na ferramenta de captura: a verificação de evidência mínima do manifesto pode indicar
 aprovação mesmo com evidência faltando, e os scripts de captura não isolam um snapshot novo do congelado. Eles não tocam as
 tabelas publicadas.
 

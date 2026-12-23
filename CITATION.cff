@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 title: "Block storage decides the bill: audited public-cloud price capture and a deterministic 36-month TCO model"
 abstract: >-
-  Raw price bodies captured on 2026-08-13 from the IBM Cloud Global Catalog (br-sao) and
+  Price records captured on 2026-08-13 from the IBM Cloud Global Catalog (br-sao) and
   the AWS Price List (sa-east-1), the code that captured them, and a deterministic
   36-month total-cost-of-ownership model for a twelve-server migration under two sizing
   methods. For this workload AWS is cheaper in both phases, and with the disk performance

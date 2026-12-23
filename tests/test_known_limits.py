@@ -156,8 +156,8 @@ class TestKnownLimits(unittest.TestCase):
         self.printed(gap(1, cfg), -25669.61, signed=False)
         self.printed(gap(2, cfg), 56721.61, signed=False)
 
-    def test_general_disks_from_the_raw_prices(self) -> None:
-        """The block line of both cases again, from the price bodies and without the model."""
+    def test_general_disks_from_the_price_records(self) -> None:
+        """The block line of both cases from the price records; the other lines come from the model."""
         prices = RAIZ / "data" / "precos" / "api"
 
         def ibm(plan: str) -> float:

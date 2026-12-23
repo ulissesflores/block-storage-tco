@@ -5,14 +5,17 @@
 
 ## Context
 
-The README said that no known limit changes which provider is cheaper. Running the published model with general-purpose
-disks on every server gives the opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper. The design gives 10 IOPS per GB to four servers. Two of them
-(`banco-4` and `app-4`) have a high-throughput requirement, and for `banco-4` the design states that without provisioned
-IOPS the requirement is not met. So this is a sensitivity test, not a second result, but a reader needs it to read the
-first one. A test computes the block line again from the raw price bodies, without the model's code, and gives the same
-gap. Two effects in the limits table were wrong:
-the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB per terabyte moves the gap by +161.41, not
-−161.41.
+A sentence added to the README on 2026-12-22 said that no known limit changes which provider is cheaper. Release `v1.7.1`,
+the one with the DOI, does not have it. Running the published model with general-purpose disks on every server gives the
+opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper.
+
+The design gives 10 IOPS per GB to four servers. Two of them (`banco-4` and `app-4`) have a high-throughput requirement, and
+for `banco-4` the design states that without provisioned IOPS the requirement is not met. So this is a sensitivity test, not
+a second result, but a reader needs it to read the first one. A test recomputes the block costs from the price records and
+combines them with the other costs of the model; it gives the same gap.
+
+Two effects in the limits table were wrong: the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB per
+terabyte moves the gap by +161.41, not −161.41.
 
 ## Decision
 
@@ -31,5 +34,6 @@ the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB p
 
 ## Consequences
 
-- No file of `src/`, no sealed test, table, figure of the study or price record changes.
+- No file of `src/`, table, figure of the study or price record changes.
 - The suite checks the effects in the table to the cent, with 0.71 TB and USD 0.28 per million requests as inputs.
+- The badge states the number of tests, not that all pass: three need `matplotlib` and are skipped without it.

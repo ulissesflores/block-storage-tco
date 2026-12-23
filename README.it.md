@@ -13,7 +13,7 @@
 ![codice: Apache-2.0](https://img.shields.io/badge/codice-Apache--2.0-0f766e)
 ![documentazione e risultati derivati: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20outputs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![test: 99](https://img.shields.io/badge/test-99_passing-0f766e)
+![test: 99](https://img.shields.io/badge/test-99-0f766e)
 ![prezzi catturati il 2026-08-13](https://img.shields.io/badge/prezzi%20catturati-2026--08--13-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
@@ -22,12 +22,9 @@
 > [!IMPORTANT]
 > **Risultato.** Per una migrazione di dodici server valutata a San Paolo il **13 agosto 2026**, AWS costa meno di IBM Cloud
 > in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, e la sola archiviazione a blocchi
-> differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi: il progetto
-> assegna a quattro dei dodici server dischi da 10 IOPS per GB. In un test di sensibilità con dischi generici (3 IOPS per GB)
-> su tutti e dodici, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno. Quel test si discosta dal progetto, che
-> specifica IOPS riservate per due server con requisito di elevato throughput, quindi non è un secondo risultato (vedere i limiti noti del modello).
-
-
+> differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi. In un
+> test di sensibilità con 3 IOPS per GB sui dodici server, al di sotto di quanto il progetto specifica per `banco-4` e
+> `app-4`, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno (vedere i limiti noti del modello).
 
 > [!WARNING]
 > **Il prezzo è una fotografia, non un listino.** Tutti i prezzi qui riportati sono stati serviti il **2026-08-13** e non
@@ -186,7 +183,7 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | Limite | Effetto sulla differenza se corretto | AWS resta più economica |
 |---|---|---|
 | **Parità di IOPS.** `banco-1` e `banco-5` sono dimensionati sul livello di IOPS provisionati, abbinamento deciso nell'emendamento 03, dopo la cattura dei prezzi; la matrice sigillata nomina solo `banco-4` e `app-4`. Con entrambi su dischi generici, la riga dei blocchi si riduce molto. La tabella di sensibilità copre solo `banco-1` | fase 1: −87.667,81 (a 10.164,35); fase 2: −65.344,01 (a 63.102,86) | sì, in entrambe le fasi |
-| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga fissa a 3 IOPS per GB l'obiettivo di disco della fase 1 dei dodici, per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O; per `banco-4` il progetto dichiara che senza IOPS riservate quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
+| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga fissa a 3 IOPS per GB l'obiettivo di disco della fase 1 dei dodici, per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O; per `banco-4` il progetto dichiara che senza IOPS provisionati quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
 | **Archiviazione di DocumentDB fatturata tre volte.** Il modello moltiplica l'archiviazione consumata per il numero di repliche; la tariffa AWS è per GB consumato di un volume di cluster condiviso | fase 2: +18.396,03 | sì |
 | **Istanza di riferimento di RDS.** Il motivo registrato per valutare il cluster con un'istanza di riferimento di un'altra famiglia non regge nel file catturato, che riporta il prodotto multi-AZ con istanza di standby leggibile in quattro taglie | fase 2: −13.718,16 | sì |
 | **Repliche fatturate.** La parità vale per il calcolo; per il disco no (MongoDB 2 contro 3, Redis 2 contro 0). Il README afferma parità solo per il calcolo | fase 2: +9.198,01 (MongoDB a 2) o −5.940,70 (disco di Redis rimosso) | sì |
@@ -202,7 +199,7 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | **Punto di latenza.** Il p95 a ×1,50 è un'approssimazione di traffico intenso a un'utilizzazione di 0,5; la domanda per istanza non è dichiarata negli ingressi | non è un costo | n/a |
 | **Condizione di rottura.** La griglia pre-registrata è 7 utilizzazioni × 4 valori di variazione × 7 moltiplicatori; il valutatore itera 24 confronti di fase, moltiplicatore e fornitore | non è un costo | n/a |
 
-Cosa significa per chi legge: AWS resta più economica con ciascuna correzione calcolata da sola; il test di sensibilità con un obiettivo di 3 IOPS per GB inverte la fase 1. Le correzioni della fase 1 applicate insieme (parità di IOPS, franchigia e crescita di gp3, backup e S3) lasciano una differenza di 8.519,26, prima del NAT Gateway che il progetto prevede e il modello non valuta. La **dimensione** della differenza e, nella fase 1, la sua direzione dipendono dalle prestazioni dei dischi ipotizzate. Sono emersi anche punti negli strumenti di cattura: il controllo di evidenza minima del
+Cosa significa per chi legge: AWS resta più economica con ciascuna correzione calcolata da sola; il test di sensibilità con un obiettivo di 3 IOPS per GB inverte la fase 1. Le correzioni della fase 1 applicate insieme (parità di IOPS, franchigia e crescita di gp3, backup e S3) lasciano una differenza di 8.519,26, prima del NAT Gateway che il progetto prevede e il modello non valuta. La **dimensione** della differenza e, nella fase 1, la sua direzione dipendono dalle prestazioni dei dischi ipotizzate. Sono emersi anche problemi negli strumenti di cattura: il controllo di evidenza minima del
 manifesto può stampare un esito positivo con evidenza mancante, e gli script di cattura non isolano un nuovo snapshot da
 quello congelato. Non toccano le tabelle pubblicate.
 
