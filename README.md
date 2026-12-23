@@ -23,7 +23,7 @@
 > **Finding.** For a twelve-server migration priced in São Paulo on **13 August 2026**, AWS is cheaper than IBM Cloud in
 > both phases. In phase 1 the gap is **USD 97,832.16 over 36 months**, and block storage alone differs by
 > **USD 110,506.60**. The result depends on disk performance. In a sensitivity test
-> with a target of 3 IOPS per GB on the twelve servers, below what the design specifies for `banco-4` and `app-4`, phase 1 reverses and
+> with a target of 3 IOPS per GB on the twelve servers, below what the study assumes for `banco-4` and `app-4`, phase 1 reverses and
 > IBM Cloud is **USD 25,669.61** cheaper (see Known model limits).
 
 > [!WARNING]
@@ -183,7 +183,7 @@ how far each point could move the **gap**, one at a time, against the published 
 | Limit | Effect on the gap if corrected | AWS still cheaper |
 |---|---|---|
 | **IOPS parity.** `banco-1` and `banco-5` are sized on the provisioned-IOPS tier, a pairing decided in amendment 03, after the prices were captured; the sealed matrix names only `banco-4` and `app-4` for it. With both on general-purpose disks, the block line shrinks sharply. The sensitivity table covers `banco-1` only | phase 1: −87,667.81 (to 10,164.35); phase 2: −65,344.01 (to 63,102.86) | yes, both phases |
-| **Sensitivity test: general-purpose disks everywhere.** The design gives 10 IOPS per GB to `banco-1`, `banco-4`, `banco-5` and `app-4`; this row sets the phase 1 disk target of all twelve to 3 IOPS per GB for the 36 months, at the prices of 2026-08-13. `banco-4` and `app-4` are specified for high write or I/O throughput; for `banco-4` the design states that without provisioned IOPS the requirement is not met | phase 1: IBM Cloud cheaper by 25,669.61; phase 2: gap of 56,721.61 | no in phase 1, yes in phase 2 |
+| **Sensitivity test: general-purpose disks everywhere.** The study assumes 10 IOPS per GB for `banco-1`, `banco-4`, `banco-5` and `app-4` (for `banco-4` and `app-4`, by amendment 03, because the design had no number); this row sets the phase 1 disk target of all twelve to 3 IOPS per GB for the 36 months, at the prices of 2026-08-13. `banco-4` and `app-4` are specified for high write or I/O throughput; for `banco-4` the design states that without provisioned IOPS the requirement is not met | phase 1: IBM Cloud cheaper by 25,669.61; phase 2: gap of 56,721.61 | no in phase 1, yes in phase 2 |
 | **DocumentDB storage billed three times.** The model multiplies consumed storage by the number of replicas; the AWS tariff is per consumed GB of a shared cluster volume | phase 2: +18,396.03 | yes |
 | **Stand-in RDS instance.** The reason recorded for pricing the cluster on a stand-in instance family is not supported by the captured file, which lists the multi-AZ readable-standby product for four sizes | phase 2: −13,718.16 | yes |
 | **Billed replicas.** Compute parity holds; disk does not (MongoDB 2 against 3, Redis 2 against 0). The README states parity for compute only | phase 2: +9,198.01 (MongoDB at 2) or −5,940.70 (Redis disk removed) | yes |

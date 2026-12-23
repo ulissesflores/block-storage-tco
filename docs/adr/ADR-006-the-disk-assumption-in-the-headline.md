@@ -9,7 +9,7 @@ A sentence added to the README on 2026-12-22 said that no known limit changes wh
 the latest with a DOI, does not have it. Running the published model with general-purpose disks on every server gives the
 opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper.
 
-The design gives 10 IOPS per GB to four servers. Two of them (`banco-4` and `app-4`) have a high-throughput requirement, and
+The study assumes 10 IOPS per GB for four servers. Two of them (`banco-4` and `app-4`, whose number comes from amendment 03) have a high-throughput requirement, and
 for `banco-4` the design states that without provisioned IOPS the requirement is not met. So this is a sensitivity test, not
 a second result, but a reader needs it to read the first one. A test recomputes the block costs from the price records and
 combines them with the other costs of the model; it gives the same gap.

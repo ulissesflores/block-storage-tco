@@ -23,7 +23,7 @@
 > **Achado.** Para uma migração de doze servidores precificada em São Paulo em **13 de agosto de 2026**, a AWS é mais barata
 > que a IBM Cloud nas duas fases. Na fase 1 a diferença é de **USD 97.832,16 em 36 meses**, e só o armazenamento em bloco
 > difere em **USD 110.506,60**. O resultado depende do desempenho de disco. Num teste de
-> sensibilidade com alvo de 3 IOPS por GB nos doze servidores, abaixo do que o projeto especifica para `banco-4` e `app-4`, a fase 1
+> sensibilidade com alvo de 3 IOPS por GB nos doze servidores, abaixo do que o estudo supõe para `banco-4` e `app-4`, a fase 1
 > se inverte e a IBM Cloud fica **USD 25.669,61** mais barata (veja os limites conhecidos do modelo).
 
 > [!WARNING]
@@ -182,7 +182,7 @@ publicada (97.832,16 na fase 1, 128.446,87 na fase 2). `tests/test_known_limits.
 | Limite | Efeito na diferença se corrigido | AWS segue mais barata |
 |---|---|---|
 | **Paridade de IOPS.** `banco-1` e `banco-5` são dimensionados na faixa de IOPS provisionadas, par decidido na emenda 03, depois da captura dos preços; a matriz selada nomeia só `banco-4` e `app-4` para ela. Com os dois em disco de uso geral, a linha de bloco encolhe muito. A tabela de sensibilidade cobre só o `banco-1` | fase 1: −87.667,81 (para 10.164,35); fase 2: −65.344,01 (para 63.102,86) | sim, nas duas fases |
-| **Teste de sensibilidade: discos de uso geral em todos os servidores.** O projeto dá 10 IOPS por GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; esta linha fixa em 3 IOPS por GB o alvo de disco da fase 1 dos doze, nos 36 meses, aos preços de 2026-08-13. `banco-4` e `app-4` têm exigência de alta vazão de escrita ou de E/S; para o `banco-4`, o projeto declara que sem IOPS provisionadas ela não é atendida | fase 1: IBM Cloud mais barata em 25.669,61; fase 2: diferença de 56.721,61 | não na fase 1, sim na fase 2 |
+| **Teste de sensibilidade: discos de uso geral em todos os servidores.** O estudo supõe 10 IOPS por GB para `banco-1`, `banco-4`, `banco-5` e `app-4` (para `banco-4` e `app-4`, pela emenda 03, porque o projeto não trazia número); esta linha fixa em 3 IOPS por GB o alvo de disco da fase 1 dos doze, nos 36 meses, aos preços de 2026-08-13. `banco-4` e `app-4` têm exigência de alta vazão de escrita ou de E/S; para o `banco-4`, o projeto declara que sem IOPS provisionadas ela não é atendida | fase 1: IBM Cloud mais barata em 25.669,61; fase 2: diferença de 56.721,61 | não na fase 1, sim na fase 2 |
 | **Armazenamento do DocumentDB cobrado três vezes.** O modelo multiplica o armazenamento consumido pelo número de réplicas; a tarifa da AWS é por GB consumido de um volume de cluster compartilhado | fase 2: +18.396,03 | sim |
 | **Instância de referência do RDS.** O motivo registrado para precificar o cluster com uma instância de referência de outra família não se sustenta no arquivo capturado, que lista o produto multi-AZ com instância em espera acessível para leitura em quatro tamanhos | fase 2: −13.718,16 | sim |
 | **Réplicas cobradas.** A paridade vale na computação; no disco não (MongoDB 2 contra 3, Redis 2 contra 0). O README afirma paridade só na computação | fase 2: +9.198,01 (MongoDB em 2) ou −5.940,70 (disco do Redis removido) | sim |
