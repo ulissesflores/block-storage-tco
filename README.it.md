@@ -47,7 +47,7 @@ verso la catena di provenienza sigillata dello studio. Il **testo dell'articolo 
 1. **Prezzi che si verificano, non che si citano.** 46 record JSON di prezzo (43 dalle API pubbliche dei fornitori, 3
    tabelle estratte da pagine pubbliche) e 4 pagine HTML salvate, tutti catturati il 2026-08-13 con il percorso della
    richiesta registrato. I record di AWS conservano i prodotti interrogati, con accanto l'SHA-256 del file completo del
-   fornitore. 96 delle 110 righe di [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) nominano il file da cui proviene il prezzo; le altre 14 (archiviazione a oggetti, traffico in uscita, rete, piano di controllo del cluster) dicono `ver trilha`, e i loro prezzi sono in [`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv).
+   fornitore. 96 delle 110 righe di [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) nominano il file da cui proviene il prezzo; le altre 14 (archiviazione a oggetti, traffico in uscita, rete, piano di controllo del cluster) dicono `ver trilha`; i loro prezzi unitari, tranne quello del piano di controllo IBM, che il modello considera gratuito, sono in [`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv).
 2. **Un piano di costo registrato prima della cattura dei prezzi, con le sue modifiche agli atti.** La griglia di dimensionamento,
    il vettore di domanda, la matrice di parità commerciale e la condizione di rottura sono stati sigillati prima del primo file
    di prezzo ([`PREREGISTRATION.md`](PREREGISTRATION.md), che cita già due prezzi visti durante la stesura; il registro conserva l'ordine, autoattestato, senza marca temporale esterna). Sono seguiti otto emendamenti datati, ciascuno un file in `configs/`; il più grande ha spostato la differenza della fase 2 dal 96,5%
@@ -79,7 +79,7 @@ verso la catena di provenienza sigillata dello studio. Il **testo dell'articolo 
 | Orizzonte | 36 mesi, 730 ore al mese |
 | Evidenza | 46 record JSON di prezzo + 4 pagine HTML, hash sigillati |
 | Modello | solo libreria standard; `matplotlib` soltanto per ridisegnare le figure |
-| Test | 98 (tre richiedono `matplotlib` e vengono saltati senza) |
+| Test | 98 (tre richiedono `matplotlib` e vengono saltati se manca) |
 
 ## Avvio rapido
 
@@ -98,7 +98,7 @@ Ran 98 tests in 2.9s
 OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 177 files verified
+[OK] 179 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -111,7 +111,7 @@ partire dai file pubblicati. Vedere [`PROVENANCE.md`](PROVENANCE.md).
 
 ## Risultati
 
-**Il parco.** Dodici server: sei server di database (`banco-1` a `banco-6`) e sei di applicazione (`app-1` a `app-6`), da 2 a 8 vCPU, da 4 a 32 GB di RAM e da 100 a 2.048 GB di disco; tre di essi (`banco-1`, `app-2`, `app-6`) hanno un requisito di servizio a cui si applica il moltiplicatore di dimensionamento, e solo `app-2` ha un obiettivo di latenza. La **fase 1** li porta così come sono su server virtuali (lift-and-shift); la **fase 2** modernizza il disegno: database gestiti, Kubernetes e serverless dove il progetto lo indica.
+**Il parco.** Dodici server: sei server di database (da `banco-1` a `banco-6`) e sei di applicazione (da `app-1` ad `app-6`), da 2 a 8 vCPU, da 4 a 32 GB di RAM e da 100 a 2.048 GB di disco; tre di essi (`banco-1`, `app-2`, `app-6`) hanno un requisito di servizio a cui si applica il moltiplicatore di dimensionamento, e solo `app-2` ha un obiettivo di latenza. La **fase 1** li porta così come sono su server virtuali (lift-and-shift); la **fase 2** modernizza il disegno: database gestiti, Kubernetes e serverless dove il progetto lo indica.
 
 Costo totale di proprietà a 36 mesi, dimensionato sulla specifica dei dodici server
 ([`output/tabelas/tco-resumo.csv`](output/tabelas/tco-resumo.csv)):
@@ -151,7 +151,7 @@ nell'archiviazione a blocchi perché il sovrapprezzo dei servizi gestiti va nel 
 
 Sono stati confrontati due metodi di dimensionamento: **iso-specifica** (eguagliare vCPU e RAM di ogni server esistente) e
 **iso-SLA** (aggiungere margine finché il 95° percentile stimato del tempo di risposta rispetta il requisito di 200 ms). Il
-modello a code ricava il punto di funzionamento invece di supporlo: con la variazione di base del tempo di servizio (1,2), ×1,50 è il più piccolo moltiplicatore della griglia
+modello a code ricava il punto di funzionamento invece di supporlo: con il coefficiente di variazione di base del tempo di servizio (1,2), ×1,50 è il più piccolo moltiplicatore della griglia
 pre-registrata il cui p95 stimato (166,26 ms) rispetta l'obiettivo
 ([`output/tabelas/filas-ponto-iso-sla.csv`](output/tabelas/filas-ponto-iso-sla.csv)). Il percentile deriva da
 un'approssimazione di traffico intenso applicata a un'utilizzazione di 0,5, fuori dal regime per cui è stata ricavata:
@@ -161,7 +161,7 @@ leggetelo come illustrazione di dove si trova il punto di funzionamento, non com
 
 | Affermato | Non affermato |
 |---|---|
-| I record congelati riportano una cattura il 2026-08-13 da endpoint pubblici e contengono gli indirizzi delle richieste; i test verificano gli hash salvati | Che qualcuno di essi sia il prezzo di oggi, o che gli hash provino ciò che i fornitori hanno servito |
+| I record congelati riportano una cattura il 2026-08-13 da endpoint pubblici e contengono gli indirizzi delle richieste; i test verificano i checksum dei file pubblicati | Che qualcuno di essi sia il prezzo di oggi, o che gli hash provino ciò che i fornitori hanno servito |
 | L'aritmetica su di essi è deterministica e rieseguibile: 16 tabelle su 16 vengono rigenerate byte per byte | Che il carico sia reale: tasso di arrivo, tempo di servizio e variazione sono ipotesi dichiarate su un'azienda fittizia |
 | AWS costa meno in entrambe le fasi in ogni punto della scansione pre-registrata | Che la differenza percentuale sia stabile: si muove con il metodo di dimensionamento, da 26,2% a 34,1% (fase 1) |
 | Con le prestazioni dei dischi ipotizzate, l'archiviazione a blocchi è maggiore dell'intera differenza in entrambe le fasi, e togliere quella riga inverte la classifica | Che valga per qualsiasi disco: con dischi generici su tutti i server, la fase 1 si inverte (vedere i limiti noti del modello) |
@@ -183,11 +183,11 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | Limite | Effetto sulla differenza se corretto | AWS resta più economica |
 |---|---|---|
 | **Parità di IOPS.** `banco-1` e `banco-5` sono dimensionati sul livello di IOPS provisionati, abbinamento deciso nell'emendamento 03, dopo la cattura dei prezzi; la matrice sigillata nomina solo `banco-4` e `app-4`. Con entrambi su dischi generici, la riga dei blocchi si riduce molto. La tabella di sensibilità copre solo `banco-1` | fase 1: −87.667,81 (a 10.164,35); fase 2: −65.344,01 (a 63.102,86) | sì, in entrambe le fasi |
-| **Dischi generici ovunque.** Il piano sigillato assegna IOPS riservate a `banco-4` e `app-4`. Questa riga toglie quel requisito a tutti i server | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
+| **Dischi generici ovunque.** La matrice di parità sigillata assegna IOPS riservate a `banco-4` e `app-4`. Questa riga toglie quel requisito a tutti i server | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
 | **Archiviazione di DocumentDB fatturata tre volte.** Il modello moltiplica l'archiviazione consumata per il numero di repliche; la tariffa AWS è per GB consumato di un volume di cluster condiviso | fase 2: +18.396,03 | sì |
 | **Istanza di riferimento di RDS.** Il motivo registrato per valutare il cluster con un'istanza di riferimento di un'altra famiglia non regge nel file catturato, che riporta il prodotto multi-AZ con istanza di standby leggibile in quattro taglie | fase 2: −13.718,16 | sì |
 | **Repliche fatturate.** La parità vale per il calcolo; per il disco no (MongoDB 2 contro 3, Redis 2 contro 0). Il README afferma parità solo per il calcolo | fase 2: +9.198,01 (MongoDB a 2) o −5.940,70 (disco di Redis rimosso) | sì |
-| **Quota gratuita gp3 e crescita mensile.** La quota gratuita è sommata tra le repliche invece di essere contata per volume (da sola: +1.347,37), e il disco che cresce è valutato sulle quantità del mese 0 (da solo: −1.330,47). I due errori quasi si annullano | fase 1: −304,47; fase 2: −15,10 (solo la crescita) | sì |
+| **Quota gratuita gp3 e crescita mensile.** Una sola quota gratuita è applicata a tutte le repliche insieme invece di una per volume (da sola: +1.347,37), e il disco che cresce è valutato sulle quantità del mese 0 (da solo: −1.330,47). I due errori quasi si annullano | fase 1: −304,47; fase 2: −15,10 (solo la crescita) | sì |
 | **Backup e scaglione S3.** Il backup resta alla dimensione iniziale mentre il disco cresce; S3 supera lo scaglione di 51.200 GB al mese 32 | fase 1: −659,74 (backup), +23,75 (S3) | sì |
 | **Spareggio degli SKU.** Il codice sceglie lo SKU più economico e poi il più piccolo; la pre-registrazione dice prima il più piccolo. Cambia solo ElastiCache | fase 2: −1.208,88 | sì |
 | **Unità degli host gestiti.** Il prezzo mensile dell'host IBM è ricavato da metriche orarie e per GB-mese; solo MongoDB torna a 730 ore. Per gli altri motori la correzione, segno compreso, dipende dalla convenzione sulle ore | fase 2: non calcolato | non dimostrato |
@@ -232,7 +232,7 @@ data/precos/api/       43 record JSON di prezzo (percorso API pubblico)
 data/precos/manual/    3 tabelle di prezzo estratte da pagine pubbliche
 data/evidencia/        4 pagine HTML salvate, con hash, come evidenza di ciò che è stato servito
 output/tabelas/        16 file CSV, tutti rigenerati dal codice pubblicato
-output/figuras/        5 figure, ridisegnate da src/figuras.py (i byte dipendono dai font; un file ridisegnato non supera il sigillo)
+output/figuras/        5 figure, ridisegnate da src/figuras.py (i byte dipendono dai font; un file ridisegnato può non superare il sigillo)
 assets/                banner del README, schede dei risultati, grafico e registrazione della dimostrazione (generati da codice)
 docs/                  decisioni (adr/) e il registro della catena
 tests/                 98 test: risultati principali, limiti noti, leggi, determinismo, integrità, numeri del README

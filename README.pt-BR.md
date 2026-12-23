@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="110.507 USD, diferença do armazenamento em bloco em 36 meses (fase 1); 97.832 USD, diferença total entre os provedores (fase 1); −3.348 USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata; −25.670 USD, a diferença da fase 1 com discos de uso geral em tudo: a IBM Cloud é mais barata" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="110.507 USD, diferença do armazenamento em bloco em 36 meses (fase 1); 97.832 USD, diferença total entre os provedores (fase 1); −3.348 USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata; −25.670 USD, fase 1 com discos de uso geral em todos os servidores: IBM é mais barata" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Este repositório é a **evidência e o cálculo** por trás de um estudo de caso sobre a migração de uma infraestrutura local para a
@@ -47,7 +47,7 @@ escopo e motivo em [`docs/adr/ADR-001-scope-and-divergences.md`](docs/adr/ADR-00
 1. **Preços que se auditam, não que se citam.** 46 registros JSON de preço (43 das APIs públicas dos provedores, 3 tabelas
    extraídas de páginas públicas) e 4 páginas HTML salvas, todos capturados em 2026-08-13 com o caminho da requisição
    registrado. Os registros da AWS guardam os produtos consultados, com o SHA-256 do arquivo completo do provedor ao lado.
-   96 das 110 linhas de [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) nomeiam o arquivo de onde veio o preço; as outras 14 (armazenamento de objetos, saída de dados, rede, plano de controle do cluster) dizem `ver trilha`, e os preços delas estão em [`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv).
+   96 das 110 linhas de [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) nomeiam o arquivo de onde veio o preço; as outras 14 (armazenamento de objetos, saída de dados, rede, plano de controle do cluster) dizem `ver trilha`; os preços unitários delas, menos o do plano de controle da IBM, que o modelo trata como gratuito, estão em [`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv).
 2. **Um plano de custo registrado antes da captura dos preços, com as mudanças dele no registro.** A grade de dimensionamento,
    o vetor de demanda, a matriz de paridade comercial e a condição de ruptura foram selados antes do primeiro arquivo de
    preço ([`PREREGISTRATION.md`](PREREGISTRATION.md), que já cita dois preços vistos durante a redação; o registro encadeado guarda a ordem, atestado por nós mesmos, sem carimbo de tempo externo). Oito emendas datadas vieram depois, cada uma um arquivo em `configs/`; a maior moveu a diferença da fase 2 de 96,5% para 23,0%.
@@ -97,7 +97,7 @@ Ran 98 tests in 2.9s
 OK (skipped=3)
 
 === integrity (fresh checksums + bridge to the sealed chain) ===
-[OK] 177 files verified
+[OK] 179 files verified
 [OK] tree_hash <recomputed over this tree; the value is recorded in provenance.json>
 [OK] sealed stage 'environment' recomputes to e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d
 [OK] sealed stage 'data' recomputes to d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95
@@ -150,7 +150,7 @@ armazenamento em bloco porque o custo adicional dos serviços gerenciados vai no
 
 Dois métodos de dimensionamento foram comparados: **iso-especificação** (igualar vCPU e RAM de cada servidor existente) e
 **iso-SLA** (somar folga até o percentil 95 estimado do tempo de resposta caber no requisito de 200 ms). O modelo de
-filas deriva o ponto de operação em vez de supô-lo: com a variação de base do tempo de serviço (1,2), ×1,50 é o menor multiplicador da grade pré-registrada cujo p95
+filas deriva o ponto de operação em vez de supô-lo: com o coeficiente de variação de base do tempo de serviço (1,2), ×1,50 é o menor multiplicador da grade pré-registrada cujo p95
 estimado (166,26 ms) cabe na meta
 ([`output/tabelas/filas-ponto-iso-sla.csv`](output/tabelas/filas-ponto-iso-sla.csv)). O percentil vem de uma aproximação de
 tráfego pesado aplicada a uma utilização de 0,5, fora do regime para o qual foi derivada: leia-o como ilustração de onde
@@ -160,7 +160,7 @@ fica o ponto de operação, não como latência medida.
 
 | Afirmado | Não afirmado |
 |---|---|
-| Os registros congelados relatam uma captura em 2026-08-13 em endpoints públicos e trazem os endereços das requisições; os testes conferem os hashes guardados | Que algum deles seja o preço de hoje, ou que os hashes provem o que os provedores serviram |
+| Os registros congelados relatam uma captura em 2026-08-13 em endpoints públicos e trazem os endereços das requisições; os testes conferem os checksums dos arquivos publicados | Que algum deles seja o preço de hoje, ou que os hashes provem o que os provedores serviram |
 | A aritmética sobre eles é determinística e reexecutável: 16 de 16 tabelas são regeneradas byte a byte | Que a carga seja real: taxa de chegada, tempo de serviço e variação são premissas declaradas sobre uma empresa fictícia |
 | A AWS é mais barata nas duas fases em todos os pontos da varredura pré-registrada | Que a diferença percentual seja estável: ela se move com o método de dimensionamento, de 26,2% a 34,1% (fase 1) |
 | Com o desempenho de disco suposto, o armazenamento em bloco é maior que a diferença inteira nas duas fases, e tirar essa linha inverte o ranking | Que valha para qualquer disco: com discos de uso geral em todos os servidores, a fase 1 se inverte (veja os limites conhecidos do modelo) |
@@ -182,11 +182,11 @@ publicada (97.832,16 na fase 1, 128.446,87 na fase 2). `tests/test_known_limits.
 | Limite | Efeito na diferença se corrigido | AWS segue mais barata |
 |---|---|---|
 | **Paridade de IOPS.** `banco-1` e `banco-5` são dimensionados na faixa de IOPS provisionadas, par decidido na emenda 03, depois da captura dos preços; a matriz selada nomeia só `banco-4` e `app-4` para ela. Com os dois em disco de uso geral, a linha de bloco encolhe muito. A tabela de sensibilidade cobre só o `banco-1` | fase 1: −87.667,81 (para 10.164,35); fase 2: −65.344,01 (para 63.102,86) | sim, nas duas fases |
-| **Discos de uso geral em tudo.** O plano selado dá IOPS provisionadas a `banco-4` e `app-4`. Esta linha tira essa exigência de todos os servidores | fase 1: IBM Cloud mais barata em 25.669,61; fase 2: diferença de 56.721,61 | não na fase 1, sim na fase 2 |
+| **Discos de uso geral em todos os servidores.** A matriz de paridade selada dá IOPS provisionadas a `banco-4` e `app-4`. Esta linha tira essa exigência de todos os servidores | fase 1: IBM Cloud mais barata em 25.669,61; fase 2: diferença de 56.721,61 | não na fase 1, sim na fase 2 |
 | **Armazenamento do DocumentDB cobrado três vezes.** O modelo multiplica o armazenamento consumido pelo número de réplicas; a tarifa da AWS é por GB consumido de um volume de cluster compartilhado | fase 2: +18.396,03 | sim |
 | **Instância de referência do RDS.** O motivo registrado para precificar o cluster com uma instância de referência de outra família não se sustenta no arquivo capturado, que lista o produto multi-AZ com instância em espera acessível para leitura em quatro tamanhos | fase 2: −13.718,16 | sim |
 | **Réplicas cobradas.** A paridade vale na computação; no disco não (MongoDB 2 contra 3, Redis 2 contra 0). O README afirma paridade só na computação | fase 2: +9.198,01 (MongoDB em 2) ou −5.940,70 (disco do Redis removido) | sim |
-| **Cota gratuita do gp3 e crescimento mensal.** A cota gratuita é somada entre as réplicas, em vez de contada por volume (sozinho: +1.347,37), e o disco que cresce é precificado nas quantidades do mês 0 (sozinho: −1.330,47). Os dois erros quase se anulam | fase 1: −304,47; fase 2: −15,10 (só o crescimento) | sim |
+| **Cota gratuita do gp3 e crescimento mensal.** Uma só cota gratuita é aplicada a todas as réplicas juntas, em vez de uma por volume (sozinha: +1.347,37), e o disco que cresce é precificado nas quantidades do mês 0 (sozinho: −1.330,47). Os dois erros quase se anulam | fase 1: −304,47; fase 2: −15,10 (só o crescimento) | sim |
 | **Backup e faixa do S3.** O backup fica no tamanho inicial enquanto o disco cresce; o S3 cruza a faixa de 51.200 GB no mês 32 | fase 1: −659,74 (backup), +23,75 (S3) | sim |
 | **Desempate de SKU.** O código escolhe o SKU mais barato e depois o menor; o pré-registro diz menor primeiro. Só o ElastiCache muda | fase 2: −1.208,88 | sim |
 | **Unidade dos hosts gerenciados.** O preço mensal do host da IBM é inferido de métricas por hora e por GB-mês; só o MongoDB fecha em 730 horas. Nos outros motores a correção, inclusive o sinal, depende da convenção de horas | fase 2: não calculado | não demonstrado |
@@ -198,7 +198,7 @@ publicada (97.832,16 na fase 1, 128.446,87 na fase 2). `tests/test_known_limits.
 | **Ponto de latência.** O p95 em ×1,50 é uma aproximação de tráfego pesado a uma utilização de 0,5; a demanda por instância não está declarada nas entradas | não é custo | n/a |
 | **Condição de ruptura.** A grade pré-registrada é 7 utilizações × 4 valores de variação × 7 multiplicadores; o avaliador itera 24 comparações de fase, multiplicador e provedor | não é custo | n/a |
 
-O que isso significa para quem lê: a AWS segue mais barata em cada correção calculada isolada, exceto quando nenhum servidor precisa de IOPS provisionadas. As correções da fase 1 aplicadas juntas (paridade de IOPS, cota e crescimento do gp3, backup e S3) deixam uma diferença de 8.519,26, antes do NAT Gateway que o desenho prevê e o modelo não precifica. O **tamanho** da diferença e, na fase 1, a direção dela dependem do desempenho de disco suposto. Também foram achados itens na ferramenta de captura: a verificação de evidência mínima do manifesto pode indicar
+O que isso significa para quem lê: a AWS segue mais barata em cada correção calculada isoladamente, exceto quando nenhum servidor precisa de IOPS provisionadas. As correções da fase 1 aplicadas juntas (paridade de IOPS, cota e crescimento do gp3, backup e S3) deixam uma diferença de 8.519,26, antes do NAT Gateway que o desenho prevê e o modelo não precifica. O **tamanho** da diferença e, na fase 1, a direção dela dependem do desempenho de disco suposto. Também foram achados itens na ferramenta de captura: a verificação de evidência mínima do manifesto pode indicar
 aprovação mesmo com evidência faltando, e os scripts de captura não isolam um snapshot novo do congelado. Eles não tocam as
 tabelas publicadas.
 
@@ -230,7 +230,7 @@ data/precos/api/       43 registros JSON de preço (caminho de API público)
 data/precos/manual/    3 tabelas de preço extraídas de páginas públicas
 data/evidencia/        4 páginas HTML salvas, com hash, como evidência do que foi servido
 output/tabelas/        16 arquivos CSV, todos regenerados pelo código publicado
-output/figuras/        5 figuras, redesenhadas por src/figuras.py (os bytes dependem das fontes; um arquivo redesenhado reprova no selo)
+output/figuras/        5 figuras, redesenhadas por src/figuras.py (os bytes dependem das fontes; um redesenho pode reprovar no selo)
 assets/                banner do README, cartões de achados, gráfico e gravação da demonstração (gerados por código)
 docs/                  decisões (adr/) e o livro-razão da cadeia
 tests/                 98 testes: resultados principais, limites conhecidos, leis, determinismo, integridade, números do README

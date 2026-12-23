@@ -145,7 +145,7 @@ TEXT = {
             "USD, diferença do armazenamento em bloco em 36 meses (fase 1)",
             "USD, diferença total entre os provedores (fase 1)",
             "USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata",
-            "USD, a diferença da fase 1 com discos de uso geral em tudo: a IBM Cloud é mais barata",
+            "USD, fase 1 com discos de uso geral em todos os servidores: IBM é mais barata",
         ],
         chart_title="De onde vem a diferença de 36 meses (USD, IBM Cloud menos AWS)",
         phase="Fase",
@@ -179,7 +179,7 @@ TEXT = {
             "USD, diferencia del almacenamiento en bloques en 36 meses (fase 1)",
             "USD, diferencia total entre los proveedores (fase 1)",
             "USD, diferencia de cómputo (fase 1): aquí IBM Cloud es más barata",
-            "USD, la diferencia de la fase 1 con discos de uso general: IBM Cloud es más barata",
+            "USD, fase 1 con discos de uso general en todos los servidores: IBM es más barata",
         ],
         chart_title="De dónde viene la diferencia de 36 meses (USD, IBM Cloud menos AWS)",
         phase="Fase",
@@ -394,8 +394,7 @@ def fit(s: str, width: int, most: int) -> list[str]:
     s : str
         Text to wrap.
     width : int
-        Maximum characters per line.
-    most : int
+        Maximum characters per line. most : int
         Maximum number of lines.
 
     Returns

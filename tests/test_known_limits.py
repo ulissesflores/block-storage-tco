@@ -4,10 +4,10 @@
 
 Purpose
 -------
-Each case changes one assumption of ``src/tco.py`` in memory, runs the published cost model
-and compares the change of the 36-month gap (IBM Cloud minus AWS) with the number the README
-prints. The published tables are not written. The parity test of ``test_brand_numbers.py``
-carries the check from the English file to the other four languages.
+Compares the 36-month gap (IBM Cloud minus AWS) under each known limit with the number the
+README prints. Most cases change ``src/tco.py`` in memory and run the published cost model;
+backup, object tier, whole hosts, standby product, load balancer and requests are computed
+beside it from the captured prices. The published tables are not written.
 
 How to run
 ----------
