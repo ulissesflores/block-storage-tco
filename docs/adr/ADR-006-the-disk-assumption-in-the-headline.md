@@ -17,7 +17,8 @@ combines them with the other costs of the model; it gives the same gap.
 The other two are `banco-1` and `banco-5`. The server mapping of the sealed plan gives them the
 10 IOPS tier; its parity matrix names only `banco-4` and `app-4`. Amendment 03, written after the prices were captured,
 records the conflict and keeps the tier, with the same target on AWS, which raises the AWS cost. With general-purpose disks
-on those two, the gap falls from 97,832.16 to 10,164.35, and block storage still differs by more than the gap (22,838.79).
+on those two, the gap falls from 97,832.16 to 10,164.35, and the block-storage difference
+(22,838.79) still exceeds the gap.
 
 Two effects in the limits table were wrong: the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB per
 terabyte moves the gap by +161.41, not −161.41.

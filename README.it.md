@@ -21,8 +21,7 @@
 
 > [!IMPORTANT]
 > **Risultato.** Per una migrazione di dodici server valutata a San Paolo il **13 agosto 2026**, AWS costa meno di IBM
-> Cloud in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, con un obiettivo di disco più
-> alto (10 IOPS per GB) su quattro dei dodici server. Il piano sigillato si contraddice su due dei quattro: la sua
+> Cloud in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, con un obiettivo di prestazioni del disco più alto (10 IOPS per GB) su quattro dei dodici server. Il piano sigillato si contraddice su due dei quattro: la sua
 > mappatura dei server assegna loro l'obiettivo più alto, ma la sua matrice di parità no. Un emendamento fatto dopo la
 > cattura dei prezzi ha registrato il conflitto e ha mantenuto l'obiettivo più alto, uguale sui due cloud. Con dischi
 > generici su quei due, la differenza scende a **USD 10.164,35**. In un test di sensibilità con un obiettivo di 3 IOPS
