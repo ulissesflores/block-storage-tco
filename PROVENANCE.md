@@ -133,8 +133,8 @@ What it can claim, and does, is stronger than a promise and weaker than bit-iden
 1. the **evidence** (`data/`, 46 bodies, 4 HTML pages) is bit-identical and matches the sealed
    `data` stage hash;
 2. the **environment** file is bit-identical and matches the sealed `environment` stage hash;
-3. running the published code over that evidence reproduces every published CSV and every published
-   figure **byte for byte**, which is checked by `run_all.py` at every run;
+3. running the published code over that evidence reproduces every published CSV **byte for byte**, which is checked by
+   `run_all.py` at every run; the figures are redrawn by `src/figuras.py`, and their bytes depend on the fonts;
 4. every difference is enumerated above with both digests, so a reader who obtains the sealed copy
    can diff it against this one and find exactly what is described.
 
@@ -153,19 +153,20 @@ re-run against today's catalogue, deliberately into a different directory.
 ```bash
 sha256sum -c checksums.sha256                  # the tree is what was published
 python3 make_provenance.py --verify            # + the two sealed stages recompute
-python3 -m unittest discover -s tests           # every published number is asserted
-python3 run_all.py --figures                   # rebuild everything, then verify again
+python3 -m unittest discover -s tests           # headline results and computed limits
+python3 run_all.py                             # rebuild the tables, then verify again
 git log --format='%H %ad %s' --date=short       # the history of this repository itself
 ```
 
 ## 7. Seal history
 
-The tree seal covers every published file, so it changes whenever one changes. The seals of earlier states, with the
+The tree seal covers every tracked file except `assets/demo/`, `checksums.sha256` and `provenance.json`, so it changes whenever one changes. The seals of earlier states, with the
 commit to check each out, are in [`docs/seal-history.json`](docs/seal-history.json); the reason the current seal
 differs from the one of `v1.7.1` is [ADR-003](docs/adr/ADR-003-resealing-the-tree-and-keeping-the-v1-7-1-seal.md) and
 [ADR-004](docs/adr/ADR-004-lint-gate-and-test-policy.md) (CI and policy files only; no file of `src/` or of the sealed
 tests was edited, so section 4 still lists the right digests) and
-[ADR-005](docs/adr/ADR-005-best-practices-answers-in-a-file-and-a-badge.md) (the Best Practices answers file and the badge). The two
+[ADR-005](docs/adr/ADR-005-best-practices-answers-in-a-file-and-a-badge.md) (the Best Practices answers file and the badge) and
+[ADR-006](docs/adr/ADR-006-the-disk-assumption-in-the-headline.md) (the claims of the README, the art and a new test). The two
 stages bridged to the sealed chain are identical in every state: they cover `env.json` and `data/precos/**/*.json`
 only, and neither moved. The terminal recordings in `assets/demo/` print the seal and are kept outside it.
 

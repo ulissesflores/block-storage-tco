@@ -29,5 +29,7 @@
   },
   "sweep_points": 14,
   "sweep_same_winner": 14,
-  "tests": 86
+  "gap_1_two_general_disks": 10164.35,
+  "gap_1_general_disks": -25669.61,
+  "tests": 99
 }

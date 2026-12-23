@@ -73,6 +73,7 @@ def _perfil(texto: str) -> tuple[Counter, Counter, Counter]:
         for a, b in ALVO.findall(texto)
         if not re.fullmatch(r"README(\.[\w-]+)?\.md", a or b)
         and "img.shields.io" not in (a or b)
+        and not (a or b).startswith("https://ulissesflores.com/")
         and not re.search(r"assets/brand/(banner|cards|gap)-", a or b)
     )
     linhas = texto.split("\n")
@@ -156,14 +157,14 @@ class TestReadmes(unittest.TestCase):
                 mb.fmt(abs(f["gap"]["1/compute"]), lang, 2),
             ]
             for s in esperado:
-                self.assertIn(s, texto, f"{nome} lacks {s}")
+                self.assertIn(s.replace("\u200e", ""), texto.replace("\u200e", ""), nome)
 
     def test_contagem_de_testes_e_de_arquivos(self) -> None:
         f = mb.measure()
         prov = json.loads((RAIZ / "provenance.json").read_text(encoding="utf-8"))
         for nome in LANGS.values():
             texto = (RAIZ / nome).read_text(encoding="utf-8")
-            self.assertIn(f"-{f['tests']}_passing-", texto, nome)
+            self.assertIn(f"-{f['tests']}-", texto, nome)
             self.assertIn(str(prov["nfiles"]), texto, nome)
 
     def test_numero_velho_da_v1_6_nao_volta(self) -> None:
@@ -202,6 +203,14 @@ class TestReadmes(unittest.TestCase):
             self.assertEqual(dict(a_en - a), {}, f"{nome}: link targets missing")
             self.assertEqual(dict(a - a_en), {}, f"{nome}: link targets added")
             self.assertEqual(dict(e_en), dict(e), f"{nome}: structure differs")
+
+    def test_pagina_do_site_no_idioma(self) -> None:
+        """Each README links the page of this repository in its own language."""
+        prefixo = {"en": "en/", "pt-BR": "", "es": "es/", "it": "it/", "he": "he/"}
+        for lang, nome in LANGS.items():
+            texto = (RAIZ / nome).read_text(encoding="utf-8")
+            url = f"https://ulissesflores.com/{prefixo[lang]}repositorios/block-storage-tco"
+            self.assertEqual(texto.count(f"]({url})"), 1, nome)
 
     def test_todo_arquivo_local_citado_existe(self) -> None:
         """Every local image, link or recording a README names exists in the tree."""

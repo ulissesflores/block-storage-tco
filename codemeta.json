@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "Block storage decides the bill: audited public-cloud price capture and a deterministic 36-month TCO model",
-  "description": "Raw price bodies captured on 2026-08-13 from the IBM Cloud Global Catalog (br-sao) and the AWS Price List (sa-east-1), the code that captured them, and a deterministic 36-month total-cost-of-ownership model for a twelve-server migration under two sizing methods. Every published number is asserted by a test, and the captured evidence recomputes to the stage hashes of the study's sealed provenance chain.",
+  "description": "Price records captured on 2026-08-13 from public IBM Cloud and AWS sources, a redacted version of the code that captured them, and a deterministic 36-month total-cost-of-ownership model for a twelve-server migration under two sizing methods. For this workload AWS is cheaper in both phases with the disk performance assumed. The sealed plan contradicts itself on the disks of two servers; with general-purpose disks on those two, the phase 1 gap falls from USD 97,832 to USD 10,164. A sensitivity test with general-purpose disks on every server, below the assumed target for four servers, reverses the phase 1 ranking. Tests check the headline results and the computed limits, and the captured price records reproduce the data-stage hash of the study's sealed provenance chain.",
   "version": "1.7.1",
   "dateCreated": "2026-08-13",
   "datePublished": "2026-08-16",
