@@ -13,7 +13,7 @@
 ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-0f766e)
 ![docs and derived outputs: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20outputs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![tests: 98](https://img.shields.io/badge/tests-98_passing-0f766e)
+![tests: 99](https://img.shields.io/badge/tests-99_passing-0f766e)
 ![prices captured 2026-08-13](https://img.shields.io/badge/prices%20captured-2026--08--13-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
@@ -24,8 +24,8 @@
 > both phases. In phase 1 the gap is **USD 97,832.16 over 36 months**, and block storage alone differs by
 > **USD 110,506.60**. The result depends on disk performance: the design gives four of
 > the twelve servers disks of 10 IOPS per GB. In a sensitivity test with general-purpose disks (3 IOPS per GB) on all twelve,
-> phase 1 reverses and IBM Cloud is **USD 25,669.61** cheaper. That test does not meet the design's requirement of high
-> throughput on two of the servers, so it is not a second result (see Known model limits).
+> phase 1 reverses and IBM Cloud is **USD 25,669.61** cheaper. That test departs from the design, which specifies
+> provisioned IOPS for two servers with a high-throughput requirement, so it is not a second result (see Known model limits).
 
 
 
@@ -55,7 +55,7 @@ sealed provenance chain of the study. The **text of the article is deliberately 
    the commercial-parity matrix and the break condition were sealed before the first price file
    ([`PREREGISTRATION.md`](PREREGISTRATION.md), which already cites two prices seen while it was written; the ledger records the order, self-attested, with no external timestamp). Eight dated amendments followed, each one a file in `configs/`; the largest one moved the phase 2 gap from 96.5% to 23.0%.
 3. **A pipeline that rebuilds the numbers.** `python3 run_all.py` regenerates all 16 CSV tables from the frozen price
-   records, runs 98 tests and verifies the integrity seal.
+   records, runs 99 tests and verifies the integrity seal.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/gap-en-dark.svg">
@@ -81,7 +81,7 @@ sealed provenance chain of the study. The **text of the article is deliberately 
 | Horizon | 36 months, 730 hours per month |
 | Evidence | 46 JSON price records + 4 HTML pages, hashes sealed |
 | Model | standard library only; `matplotlib` only to redraw the figures |
-| Tests | 98 (three of them need `matplotlib` and are skipped without it) |
+| Tests | 99 (three of them need `matplotlib` and are skipped without it) |
 
 ## Quick start
 
@@ -95,7 +95,7 @@ Expected tail of the output:
 
 ```text
 === tests ===
-Ran 98 tests in 2.9s
+Ran 99 tests in 2.9s
 
 OK (skipped=3)
 
@@ -186,7 +186,7 @@ how far each point could move the **gap**, one at a time, against the published 
 | Limit | Effect on the gap if corrected | AWS still cheaper |
 |---|---|---|
 | **IOPS parity.** `banco-1` and `banco-5` are sized on the provisioned-IOPS tier, a pairing decided in amendment 03, after the prices were captured; the sealed matrix names only `banco-4` and `app-4` for it. With both on general-purpose disks, the block line shrinks sharply. The sensitivity table covers `banco-1` only | phase 1: −87,667.81 (to 10,164.35); phase 2: −65,344.01 (to 63,102.86) | yes, both phases |
-| **Sensitivity test: general-purpose disks everywhere.** The design gives 10 IOPS per GB to `banco-1`, `banco-4`, `banco-5` and `app-4`; this row gives all twelve servers 3 IOPS per GB for the 36 months, at the prices of 2026-08-13. `banco-4` and `app-4` are specified for high write or I/O throughput, and the design states that without provisioned IOPS that requirement is not met | phase 1: IBM Cloud cheaper by 25,669.61; phase 2: gap of 56,721.61 | no in phase 1, yes in phase 2 |
+| **Sensitivity test: general-purpose disks everywhere.** The design gives 10 IOPS per GB to `banco-1`, `banco-4`, `banco-5` and `app-4`; this row sets the phase 1 disk target of all twelve to 3 IOPS per GB for the 36 months, at the prices of 2026-08-13. `banco-4` and `app-4` are specified for high write or I/O throughput; for `banco-4` the design states that without provisioned IOPS the requirement is not met | phase 1: IBM Cloud cheaper by 25,669.61; phase 2: gap of 56,721.61 | no in phase 1, yes in phase 2 |
 | **DocumentDB storage billed three times.** The model multiplies consumed storage by the number of replicas; the AWS tariff is per consumed GB of a shared cluster volume | phase 2: +18,396.03 | yes |
 | **Stand-in RDS instance.** The reason recorded for pricing the cluster on a stand-in instance family is not supported by the captured file, which lists the multi-AZ readable-standby product for four sizes | phase 2: −13,718.16 | yes |
 | **Billed replicas.** Compute parity holds; disk does not (MongoDB 2 against 3, Redis 2 against 0). The README states parity for compute only | phase 2: +9,198.01 (MongoDB at 2) or −5,940.70 (Redis disk removed) | yes |
@@ -202,7 +202,7 @@ how far each point could move the **gap**, one at a time, against the published 
 | **Latency point.** The p95 at ×1.50 is a heavy-traffic approximation at utilisation 0.5; the per-instance demand is not declared in the inputs | not a cost | n/a |
 | **Break condition.** The pre-registered grid is 7 utilisations × 4 variation values × 7 multipliers; the evaluator iterates 24 phase, multiplier and provider comparisons | not a cost | n/a |
 
-What this means for a reader: AWS stays cheaper under each correction computed alone, and the sensitivity test without provisioned IOPS reverses phase 1. The phase 1 corrections applied together (IOPS parity, gp3 allowance and growth, backup and S3) leave a gap of 8,519.26, before the NAT Gateway that the design calls for and the model does not price. The **size** of the gap, and in phase 1 its direction, depend on the disk performance assumed. Items were
+What this means for a reader: AWS stays cheaper under each correction computed alone, and the sensitivity test with a target of 3 IOPS per GB reverses phase 1. The phase 1 corrections applied together (IOPS parity, gp3 allowance and growth, backup and S3) leave a gap of 8,519.26, before the NAT Gateway that the design calls for and the model does not price. The **size** of the gap, and in phase 1 its direction, depend on the disk performance assumed. Items were
 also found in the capture tooling: the manifest's minimum-evidence gate can print a pass with evidence missing, and the
 capture scripts do not isolate a new snapshot from the frozen one. They do not touch the published tables.
 
@@ -238,7 +238,7 @@ output/tabelas/        16 CSV files, all regenerated by the published code
 output/figuras/        5 figures, redrawn by src/figuras.py (the bytes depend on the fonts; a redraw can fail the seal)
 assets/                README banner, finding cards, chart and demo recording (generated by code)
 docs/                  decisions (adr/) and the chain ledger
-tests/                 98 tests: headline results, known limits, laws, determinism, integrity, README numbers
+tests/                 99 tests: headline results, known limits, laws, determinism, integrity, README numbers
 ```
 
 ## Contributing, security, license

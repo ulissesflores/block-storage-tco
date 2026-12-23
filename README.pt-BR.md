@@ -13,7 +13,7 @@
 ![código: Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-Apache--2.0-0f766e)
 ![documentação e saídas derivadas: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20outputs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![testes: 98](https://img.shields.io/badge/testes-98_passing-0f766e)
+![testes: 99](https://img.shields.io/badge/testes-99_passing-0f766e)
 ![preços capturados em 2026-08-13](https://img.shields.io/badge/pre%C3%A7os%20capturados-2026--08--13-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
@@ -24,8 +24,8 @@
 > que a IBM Cloud nas duas fases. Na fase 1 a diferença é de **USD 97.832,16 em 36 meses**, e só o armazenamento em bloco
 > difere em **USD 110.506,60**. O resultado depende do desempenho de disco: o projeto dá a quatro dos doze
 > servidores discos de 10 IOPS por GB. Num teste de sensibilidade com discos de uso geral (3 IOPS por GB) nos doze, a fase 1
-> se inverte e a IBM Cloud fica **USD 25.669,61** mais barata. Esse teste não atende à exigência de alta vazão que o projeto
-> faz para dois servidores, então não é um segundo resultado (veja os limites conhecidos do modelo).
+> se inverte e a IBM Cloud fica **USD 25.669,61** mais barata. Esse teste se afasta do projeto, que
+> especifica IOPS provisionadas para dois servidores com exigência de alta vazão, então não é um segundo resultado (veja os limites conhecidos do modelo).
 
 
 
@@ -55,7 +55,7 @@ escopo e motivo em [`docs/adr/ADR-001-scope-and-divergences.md`](docs/adr/ADR-00
    o vetor de demanda, a matriz de paridade comercial e a condição de ruptura foram selados antes do primeiro arquivo de
    preço ([`PREREGISTRATION.md`](PREREGISTRATION.md), que já cita dois preços vistos durante a redação; o registro encadeado guarda a ordem, atestado por nós mesmos, sem carimbo de tempo externo). Oito emendas datadas vieram depois, cada uma um arquivo em `configs/`; a maior moveu a diferença da fase 2 de 96,5% para 23,0%.
 3. **Um pipeline que reconstrói os números.** `python3 run_all.py` regenera as 16 tabelas CSV a partir dos registros de
-   preço congelados, roda 98 testes e verifica o selo de integridade.
+   preço congelados, roda 99 testes e verifica o selo de integridade.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/gap-pt-BR-dark.svg">
@@ -81,7 +81,7 @@ escopo e motivo em [`docs/adr/ADR-001-scope-and-divergences.md`](docs/adr/ADR-00
 | Horizonte | 36 meses, 730 horas por mês |
 | Evidência | 46 registros JSON de preço + 4 páginas HTML, hashes selados |
 | Modelo | só biblioteca padrão; `matplotlib` apenas para redesenhar as figuras |
-| Testes | 98 (três precisam de `matplotlib` e são pulados sem ele) |
+| Testes | 99 (três precisam de `matplotlib` e são pulados sem ele) |
 
 ## Início rápido
 
@@ -95,7 +95,7 @@ Final esperado da saída:
 
 ```text
 === tests ===
-Ran 98 tests in 2.9s
+Ran 99 tests in 2.9s
 
 OK (skipped=3)
 
@@ -185,7 +185,7 @@ publicada (97.832,16 na fase 1, 128.446,87 na fase 2). `tests/test_known_limits.
 | Limite | Efeito na diferença se corrigido | AWS segue mais barata |
 |---|---|---|
 | **Paridade de IOPS.** `banco-1` e `banco-5` são dimensionados na faixa de IOPS provisionadas, par decidido na emenda 03, depois da captura dos preços; a matriz selada nomeia só `banco-4` e `app-4` para ela. Com os dois em disco de uso geral, a linha de bloco encolhe muito. A tabela de sensibilidade cobre só o `banco-1` | fase 1: −87.667,81 (para 10.164,35); fase 2: −65.344,01 (para 63.102,86) | sim, nas duas fases |
-| **Teste de sensibilidade: discos de uso geral em todos os servidores.** O projeto dá 10 IOPS por GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; esta linha dá 3 IOPS por GB aos doze servidores nos 36 meses, aos preços de 2026-08-13. `banco-4` e `app-4` têm exigência de alta vazão de escrita ou de E/S, e o projeto declara que sem IOPS provisionadas ela não é atendida | fase 1: IBM Cloud mais barata em 25.669,61; fase 2: diferença de 56.721,61 | não na fase 1, sim na fase 2 |
+| **Teste de sensibilidade: discos de uso geral em todos os servidores.** O projeto dá 10 IOPS por GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; esta linha fixa em 3 IOPS por GB o alvo de disco da fase 1 dos doze, nos 36 meses, aos preços de 2026-08-13. `banco-4` e `app-4` têm exigência de alta vazão de escrita ou de E/S; para o `banco-4`, o projeto declara que sem IOPS provisionadas ela não é atendida | fase 1: IBM Cloud mais barata em 25.669,61; fase 2: diferença de 56.721,61 | não na fase 1, sim na fase 2 |
 | **Armazenamento do DocumentDB cobrado três vezes.** O modelo multiplica o armazenamento consumido pelo número de réplicas; a tarifa da AWS é por GB consumido de um volume de cluster compartilhado | fase 2: +18.396,03 | sim |
 | **Instância de referência do RDS.** O motivo registrado para precificar o cluster com uma instância de referência de outra família não se sustenta no arquivo capturado, que lista o produto multi-AZ com instância em espera acessível para leitura em quatro tamanhos | fase 2: −13.718,16 | sim |
 | **Réplicas cobradas.** A paridade vale na computação; no disco não (MongoDB 2 contra 3, Redis 2 contra 0). O README afirma paridade só na computação | fase 2: +9.198,01 (MongoDB em 2) ou −5.940,70 (disco do Redis removido) | sim |
@@ -201,7 +201,7 @@ publicada (97.832,16 na fase 1, 128.446,87 na fase 2). `tests/test_known_limits.
 | **Ponto de latência.** O p95 em ×1,50 é uma aproximação de tráfego pesado a uma utilização de 0,5; a demanda por instância não está declarada nas entradas | não é custo | n/a |
 | **Condição de ruptura.** A grade pré-registrada é 7 utilizações × 4 valores de variação × 7 multiplicadores; o avaliador itera 24 comparações de fase, multiplicador e provedor | não é custo | n/a |
 
-O que isso significa para quem lê: a AWS segue mais barata em cada correção calculada isoladamente; o teste de sensibilidade sem IOPS provisionadas inverte a fase 1. As correções da fase 1 aplicadas juntas (paridade de IOPS, cota e crescimento do gp3, backup e S3) deixam uma diferença de 8.519,26, antes do NAT Gateway que o desenho prevê e o modelo não precifica. O **tamanho** da diferença e, na fase 1, a direção dela dependem do desempenho de disco suposto. Também foram achados itens na ferramenta de captura: a verificação de evidência mínima do manifesto pode indicar
+O que isso significa para quem lê: a AWS segue mais barata em cada correção calculada isoladamente; o teste de sensibilidade com alvo de 3 IOPS por GB inverte a fase 1. As correções da fase 1 aplicadas juntas (paridade de IOPS, cota e crescimento do gp3, backup e S3) deixam uma diferença de 8.519,26, antes do NAT Gateway que o desenho prevê e o modelo não precifica. O **tamanho** da diferença e, na fase 1, a direção dela dependem do desempenho de disco suposto. Também foram achados itens na ferramenta de captura: a verificação de evidência mínima do manifesto pode indicar
 aprovação mesmo com evidência faltando, e os scripts de captura não isolam um snapshot novo do congelado. Eles não tocam as
 tabelas publicadas.
 
@@ -236,7 +236,7 @@ output/tabelas/        16 arquivos CSV, todos regenerados pelo código publicado
 output/figuras/        5 figuras, redesenhadas por src/figuras.py (os bytes dependem das fontes; um redesenho pode reprovar no selo)
 assets/                banner do README, cartões de achados, gráfico e gravação da demonstração (gerados por código)
 docs/                  decisões (adr/) e o livro-razão da cadeia
-tests/                 98 testes: resultados principais, limites conhecidos, leis, determinismo, integridade, números do README
+tests/                 99 testes: resultados principais, limites conhecidos, leis, determinismo, integridade, números do README
 ```
 
 ## Contribuir, segurança, licença

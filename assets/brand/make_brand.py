@@ -369,7 +369,8 @@ def wrap(s: str, width: int) -> list[str]:
     s : str
         Text to wrap.
     width : int
-        Maximum characters per line.
+        Target line width in characters.
+
 
     Returns
     -------
@@ -394,7 +395,8 @@ def fit(s: str, width: int, most: int) -> list[str]:
     s : str
         Text to wrap.
     width : int
-        Maximum characters per line.
+        Target line width in characters.
+
     most : int
         Maximum number of lines.
 

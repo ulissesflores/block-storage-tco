@@ -21,6 +21,7 @@ Carlos Ulisses Flores, ORCID 0000-0002-6034-7765. https://github.com/ulissesflor
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -154,6 +155,50 @@ class TestKnownLimits(unittest.TestCase):
         self.assertLess(gap(1, cfg), 0)
         self.printed(gap(1, cfg), -25669.61, signed=False)
         self.printed(gap(2, cfg), 56721.61, signed=False)
+
+    def test_general_disks_from_the_raw_prices(self) -> None:
+        """The block line of both cases again, from the price bodies and without the model."""
+        prices = RAIZ / "data" / "precos" / "api"
+
+        def ibm(plan: str) -> float:
+            body = json.loads(
+                (prices / f"ibm-is.volume-{plan}-br-sao-2026-08-13.json").read_text("utf-8")
+            )
+            (metric,) = body["precos_no_pais"].values()
+            ((_, unit),) = metric["faixas"]
+            return unit * 730
+
+        ec2 = json.loads((prices / "aws-AmazonEC2-sa-east-1-2026-08-13.json").read_text("utf-8"))
+        ec2 = ec2.get("conteudo", ec2)
+
+        def aws(usage: str) -> float:
+            (sku,) = (
+                k for k, v in ec2["products"].items() if v["attributes"].get("usagetype") == usage
+            )
+            (term,) = ec2["terms"]["OnDemand"][sku].values()
+            (dimension,) = term["priceDimensions"].values()
+            return float(dimension["pricePerUnit"]["USD"])
+
+        general, fast = ibm("gen2-volume-general-purpose"), ibm("gen2-volume-10iops-tier")
+        gp3, iops = aws("SAE1-EBS:VolumeUsage.gp3"), aws("SAE1-EBS:VolumeP-IOPS.gp3")
+        case = json.loads((RAIZ / "configs" / "caso-xyz.json").read_text("utf-8"))["servidores"]
+        plan = json.loads((RAIZ / "configs" / "projeto-tecnico.json").read_text("utf-8"))
+        target = {e["id"]: e["fase1_ibm"] for e in plan["de_para"]}
+        months = sum(1.015**m for m in range(36))
+
+        def difference(all_general: bool) -> float:
+            total = 0.0
+            for server in case:
+                disk = target[server["id"]]
+                gb = server["armazenamento_gb"] * disk.get("instancias", 1)
+                quick = not all_general and disk["disco"] != "gen2-volume-general-purpose"
+                paid_iops = max(0, gb * (10 if quick else 3) - 3000)
+                total += gb * (fast if quick else general) - gb * gp3 - paid_iops * iops
+            return total * months
+
+        self.assertAlmostEqual(difference(False), 110506.60, delta=0.0051)
+        other_lines = BASE[1] - block(1, CFG)
+        self.assertAlmostEqual(difference(True) + other_lines, -25669.61, delta=0.0051)
 
     def test_replicated_storage(self) -> None:
         """DocumentDB billed once or at two copies; Redis without disk."""

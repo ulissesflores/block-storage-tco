@@ -13,7 +13,7 @@
 ![codice: Apache-2.0](https://img.shields.io/badge/codice-Apache--2.0-0f766e)
 ![documentazione e risultati derivati: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20outputs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![test: 98](https://img.shields.io/badge/test-98_passing-0f766e)
+![test: 99](https://img.shields.io/badge/test-99_passing-0f766e)
 ![prezzi catturati il 2026-08-13](https://img.shields.io/badge/prezzi%20catturati-2026--08--13-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18549/badge)](https://www.bestpractices.dev/projects/18549)
 
@@ -24,8 +24,8 @@
 > in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, e la sola archiviazione a blocchi
 > differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi: il progetto
 > assegna a quattro dei dodici server dischi da 10 IOPS per GB. In un test di sensibilità con dischi generici (3 IOPS per GB)
-> su tutti e dodici, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno. Quel test non soddisfa il requisito di
-> elevato throughput che il progetto fissa per due server, quindi non è un secondo risultato (vedere i limiti noti del modello).
+> su tutti e dodici, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno. Quel test si discosta dal progetto, che
+> specifica IOPS riservate per due server con requisito di elevato throughput, quindi non è un secondo risultato (vedere i limiti noti del modello).
 
 
 
@@ -56,7 +56,7 @@ verso la catena di provenienza sigillata dello studio. Il **testo dell'articolo 
    di prezzo ([`PREREGISTRATION.md`](PREREGISTRATION.md), che cita già due prezzi visti durante la stesura; il registro conserva l'ordine, autoattestato, senza marca temporale esterna). Sono seguiti otto emendamenti datati, ciascuno un file in `configs/`; il più grande ha spostato la differenza della fase 2 dal 96,5%
    al 23,0%.
 3. **Una pipeline che ricostruisce i numeri.** `python3 run_all.py` rigenera le 16 tabelle CSV dai record di prezzo
-   congelati, esegue 98 test e verifica il sigillo di integrità.
+   congelati, esegue 99 test e verifica il sigillo di integrità.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/gap-it-dark.svg">
@@ -82,7 +82,7 @@ verso la catena di provenienza sigillata dello studio. Il **testo dell'articolo 
 | Orizzonte | 36 mesi, 730 ore al mese |
 | Evidenza | 46 record JSON di prezzo + 4 pagine HTML, hash sigillati |
 | Modello | solo libreria standard; `matplotlib` soltanto per ridisegnare le figure |
-| Test | 98 (tre richiedono `matplotlib` e vengono saltati se manca) |
+| Test | 99 (tre richiedono `matplotlib` e vengono saltati se manca) |
 
 ## Avvio rapido
 
@@ -96,7 +96,7 @@ Coda attesa dell'output:
 
 ```text
 === tests ===
-Ran 98 tests in 2.9s
+Ran 99 tests in 2.9s
 
 OK (skipped=3)
 
@@ -186,11 +186,11 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | Limite | Effetto sulla differenza se corretto | AWS resta più economica |
 |---|---|---|
 | **Parità di IOPS.** `banco-1` e `banco-5` sono dimensionati sul livello di IOPS provisionati, abbinamento deciso nell'emendamento 03, dopo la cattura dei prezzi; la matrice sigillata nomina solo `banco-4` e `app-4`. Con entrambi su dischi generici, la riga dei blocchi si riduce molto. La tabella di sensibilità copre solo `banco-1` | fase 1: −87.667,81 (a 10.164,35); fase 2: −65.344,01 (a 63.102,86) | sì, in entrambe le fasi |
-| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga assegna 3 IOPS per GB ai dodici server per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O, e il progetto dichiara che senza IOPS riservate quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
+| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga fissa a 3 IOPS per GB l'obiettivo di disco della fase 1 dei dodici, per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O; per `banco-4` il progetto dichiara che senza IOPS riservate quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
 | **Archiviazione di DocumentDB fatturata tre volte.** Il modello moltiplica l'archiviazione consumata per il numero di repliche; la tariffa AWS è per GB consumato di un volume di cluster condiviso | fase 2: +18.396,03 | sì |
 | **Istanza di riferimento di RDS.** Il motivo registrato per valutare il cluster con un'istanza di riferimento di un'altra famiglia non regge nel file catturato, che riporta il prodotto multi-AZ con istanza di standby leggibile in quattro taglie | fase 2: −13.718,16 | sì |
 | **Repliche fatturate.** La parità vale per il calcolo; per il disco no (MongoDB 2 contro 3, Redis 2 contro 0). Il README afferma parità solo per il calcolo | fase 2: +9.198,01 (MongoDB a 2) o −5.940,70 (disco di Redis rimosso) | sì |
-| **Quota gratuita gp3 e crescita mensile.** Una sola quota gratuita è applicata a tutte le repliche insieme invece di una per volume (da sola: +1.347,37), e il costo del mese 0, quota inclusa, è moltiplicato per la crescita del disco (da solo: −1.330,47). I due errori quasi si annullano | fase 1: −304,47; fase 2: −15,10 (solo la crescita) | sì |
+| **Quota gratuita gp3 e crescita mensile.** Una sola quota gratuita è applicata a tutte le repliche insieme invece di una per volume (da sola: +1.347,37), e il costo del mese 0, quota inclusa, è moltiplicato per la crescita del disco (sola crescita: −1.330,47). I due errori quasi si annullano | fase 1: −304,47; fase 2: −15,10 (solo la crescita) | sì |
 | **Backup e scaglione S3.** Il backup resta alla dimensione iniziale mentre il disco cresce; S3 supera lo scaglione di 51.200 GB al mese 32 | fase 1: −659,74 (backup), +23,75 (S3) | sì |
 | **Spareggio degli SKU.** Il codice sceglie lo SKU più economico e poi il più piccolo; la pre-registrazione dice prima il più piccolo. Cambia solo ElastiCache | fase 2: −1.208,88 | sì |
 | **Unità degli host gestiti.** Il prezzo mensile dell'host IBM è ricavato da metriche orarie e per GB-mese; solo MongoDB torna a 730 ore. Per gli altri motori la correzione, segno compreso, dipende dalla convenzione sulle ore | fase 2: non calcolato | non dimostrato |
@@ -202,7 +202,7 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | **Punto di latenza.** Il p95 a ×1,50 è un'approssimazione di traffico intenso a un'utilizzazione di 0,5; la domanda per istanza non è dichiarata negli ingressi | non è un costo | n/a |
 | **Condizione di rottura.** La griglia pre-registrata è 7 utilizzazioni × 4 valori di variazione × 7 moltiplicatori; il valutatore itera 24 confronti di fase, moltiplicatore e fornitore | non è un costo | n/a |
 
-Cosa significa per chi legge: AWS resta più economica con ciascuna correzione calcolata da sola; il test di sensibilità senza IOPS riservate inverte la fase 1. Le correzioni della fase 1 applicate insieme (parità di IOPS, franchigia e crescita di gp3, backup e S3) lasciano una differenza di 8.519,26, prima del NAT Gateway che il progetto prevede e il modello non valuta. La **dimensione** della differenza e, nella fase 1, la sua direzione dipendono dalle prestazioni dei dischi ipotizzate. Sono emersi anche punti negli strumenti di cattura: il controllo di evidenza minima del
+Cosa significa per chi legge: AWS resta più economica con ciascuna correzione calcolata da sola; il test di sensibilità con un obiettivo di 3 IOPS per GB inverte la fase 1. Le correzioni della fase 1 applicate insieme (parità di IOPS, franchigia e crescita di gp3, backup e S3) lasciano una differenza di 8.519,26, prima del NAT Gateway che il progetto prevede e il modello non valuta. La **dimensione** della differenza e, nella fase 1, la sua direzione dipendono dalle prestazioni dei dischi ipotizzate. Sono emersi anche punti negli strumenti di cattura: il controllo di evidenza minima del
 manifesto può stampare un esito positivo con evidenza mancante, e gli script di cattura non isolano un nuovo snapshot da
 quello congelato. Non toccano le tabelle pubblicate.
 
@@ -238,7 +238,7 @@ output/tabelas/        16 file CSV, tutti rigenerati dal codice pubblicato
 output/figuras/        5 figure, ridisegnate da src/figuras.py (i byte dipendono dai font; un file ridisegnato può non superare il sigillo)
 assets/                banner del README, schede dei risultati, grafico e registrazione della dimostrazione (generati da codice)
 docs/                  decisioni (adr/) e il registro della catena
-tests/                 98 test: risultati principali, limiti noti, leggi, determinismo, integrità, numeri del README
+tests/                 99 test: risultati principali, limiti noti, leggi, determinismo, integrità, numeri del README
 ```
 
 ## Contribuire, sicurezza, licenza

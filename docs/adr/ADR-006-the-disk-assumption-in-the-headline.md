@@ -6,10 +6,11 @@
 ## Context
 
 The README said that no known limit changes which provider is cheaper. Running the published model with general-purpose
-disks on every server gives the opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper. The design gives 10 IOPS per GB to four servers and states that
-without provisioned IOPS the requirement of `banco-4` and `app-4` (high throughput) is not met. So this is a sensitivity
-test, not a second result, but a reader needs it to read the first one. A separate computation from the raw price bodies,
-without the model's code, gives the same 25,669.61. The effects in the limits table had been computed on a copy outside the repository. Two of them were wrong:
+disks on every server gives the opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper. The design gives 10 IOPS per GB to four servers. Two of them
+(`banco-4` and `app-4`) have a high-throughput requirement, and for `banco-4` the design states that without provisioned
+IOPS the requirement is not met. So this is a sensitivity test, not a second result, but a reader needs it to read the
+first one. A test computes the block line again from the raw price bodies, without the model's code, and gives the same
+gap. Two effects in the limits table were wrong:
 the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB per terabyte moves the gap by +161.41, not
 −161.41.
 

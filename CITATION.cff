@@ -8,7 +8,7 @@ abstract: >-
   methods. For this workload AWS is cheaper in both phases, and with the disk performance
   assumed, block storage alone is USD 110,507 apart over 36 months in phase 1, more than
   the total gap. A sensitivity test with general-purpose disks
-  on every server, which does not meet the design's requirement, reverses phase 1. Tests check
+  on every server, a departure from the design, reverses phase 1. Tests check
   the headline results and the computed limits; the captured
   evidence recomputes to the stage hashes of the study's sealed provenance chain.
 type: software
