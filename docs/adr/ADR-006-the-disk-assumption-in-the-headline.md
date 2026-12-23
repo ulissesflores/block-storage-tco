@@ -6,14 +6,16 @@
 ## Context
 
 The README said that no known limit changes which provider is cheaper. Running the published model with general-purpose
-disks on every server gives the opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper. The sealed parity matrix asks for provisioned IOPS on two servers, so this is another requirement and not a corrected error, but a reader needs it to read
-the result. The effects in the limits table had been computed on a copy outside the repository. Two of them were wrong:
+disks on every server gives the opposite in phase 1: IBM Cloud is USD 25,669.61 cheaper. The design gives 10 IOPS per GB to four servers and states that
+without provisioned IOPS the requirement of `banco-4` and `app-4` (high throughput) is not met. So this is a sensitivity
+test, not a second result, but a reader needs it to read the first one. A separate computation from the raw price bodies,
+without the model's code, gives the same 25,669.61. The effects in the limits table had been computed on a copy outside the repository. Two of them were wrong:
 the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB per terabyte moves the gap by +161.41, not
 −161.41.
 
 ## Decision
 
-1. The first paragraph and one finding card state the reversal.
+1. The first paragraph and one finding card state the reversal, named as a sensitivity test, with its condition.
 2. `tests/test_known_limits.py` recomputes every effect that has a number in the table, from the published model.
 3. The phase 1 corrections are run together. They leave a gap of 8,519.26, which replaces a sum of rounded effects.
 4. The managed-host correction has no number: its size and sign depend on the hour convention.

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="block-storage-tco: Nella fase 1, la sola archiviazione a blocchi differisce più della differenza totale. Con dischi generici su tutti i server, la fase 1 si inverte." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="block-storage-tco: Nella fase 1, la sola archiviazione a blocchi differisce più della differenza totale. Test di sensibilità: con dischi più lenti, l'ordine si inverte." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 **Due cloud pubblici, una migrazione, 36 mesi: nella fase 1, la sola archiviazione a blocchi differisce già di USD 110.506,60, più dell'intera differenza tra i due fornitori.**
@@ -22,8 +22,11 @@
 > [!IMPORTANT]
 > **Risultato.** Per una migrazione di dodici server valutata a San Paolo il **13 agosto 2026**, AWS costa meno di IBM Cloud
 > in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, e la sola archiviazione a blocchi
-> differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi ipotizzate: con dischi generici su tutti
-> i server, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno (vedere i limiti noti del modello).
+> differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi: il progetto
+> assegna a quattro dei dodici server dischi da 10 IOPS per GB. In un test di sensibilità con dischi generici (3 IOPS per GB)
+> su tutti e dodici, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno. Quel test non soddisfa il requisito di
+> elevato throughput che il progetto fissa per due server, quindi non è un secondo risultato (vedere i limiti noti del modello).
+
 
 
 > [!WARNING]
@@ -33,7 +36,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="110.507 USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1); 97.832 USD, differenza totale tra i fornitori (fase 1); −3.348 USD, differenza di calcolo (fase 1): qui IBM Cloud costa meno; −25.670 USD, la differenza della fase 1 con dischi generici ovunque: IBM Cloud costa meno" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="110.507 USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1); 97.832 USD, differenza totale tra i fornitori (fase 1); −3.348 USD, differenza di calcolo (fase 1): qui IBM Cloud costa meno; −25.670 USD, test di sensibilità: fase 1 con dischi generici; IBM Cloud costa meno" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Questo repository è l'**evidenza e il calcolo** alla base di uno studio di caso sulla migrazione di un parco locale verso il
@@ -47,7 +50,7 @@ verso la catena di provenienza sigillata dello studio. Il **testo dell'articolo 
 1. **Prezzi che si verificano, non che si citano.** 46 record JSON di prezzo (43 dalle API pubbliche dei fornitori, 3
    tabelle estratte da pagine pubbliche) e 4 pagine HTML salvate, tutti catturati il 2026-08-13 con il percorso della
    richiesta registrato. I record di AWS conservano i prodotti interrogati, con accanto l'SHA-256 del file completo del
-   fornitore. 96 delle 110 righe di [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) nominano il file da cui proviene il prezzo; le altre 14 (archiviazione a oggetti, traffico in uscita, rete, piano di controllo del cluster) dicono `ver trilha`; i loro prezzi unitari, tranne quello del piano di controllo IBM, che il modello considera gratuito, sono in [`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv).
+   fornitore. 96 delle 110 righe di [`output/tabelas/dimensionamento.csv`](output/tabelas/dimensionamento.csv) indicano un file di origine; le altre 14 (archiviazione a oggetti, traffico in uscita, rete, piano di controllo del cluster) dicono `ver trilha`; i loro prezzi unitari, tranne quello del piano di controllo IBM, che il modello considera gratuito, sono in [`output/tabelas/precos-unitarios.csv`](output/tabelas/precos-unitarios.csv).
 2. **Un piano di costo registrato prima della cattura dei prezzi, con le sue modifiche agli atti.** La griglia di dimensionamento,
    il vettore di domanda, la matrice di parità commerciale e la condizione di rottura sono stati sigillati prima del primo file
    di prezzo ([`PREREGISTRATION.md`](PREREGISTRATION.md), che cita già due prezzi visti durante la stesura; il registro conserva l'ordine, autoattestato, senza marca temporale esterna). Sono seguiti otto emendamenti datati, ciascuno un file in `configs/`; il più grande ha spostato la differenza della fase 2 dal 96,5%
@@ -164,7 +167,7 @@ leggetelo come illustrazione di dove si trova il punto di funzionamento, non com
 | I record congelati riportano una cattura il 2026-08-13 da endpoint pubblici e contengono gli indirizzi delle richieste; i test verificano i checksum dei file pubblicati | Che qualcuno di essi sia il prezzo di oggi, o che gli hash provino ciò che i fornitori hanno servito |
 | L'aritmetica su di essi è deterministica e rieseguibile: 16 tabelle su 16 vengono rigenerate byte per byte | Che il carico sia reale: tasso di arrivo, tempo di servizio e variazione sono ipotesi dichiarate su un'azienda fittizia |
 | AWS costa meno in entrambe le fasi in ogni punto della scansione pre-registrata | Che la differenza percentuale sia stabile: si muove con il metodo di dimensionamento, da 26,2% a 34,1% (fase 1) |
-| Con le prestazioni dei dischi ipotizzate, l'archiviazione a blocchi è maggiore dell'intera differenza in entrambe le fasi, e togliere quella riga inverte la classifica | Che valga per qualsiasi disco: con dischi generici su tutti i server, la fase 1 si inverte (vedere i limiti noti del modello) |
+| Con le prestazioni dei dischi ipotizzate, l'archiviazione a blocchi è maggiore dell'intera differenza in entrambe le fasi, e togliere quella riga inverte la classifica | Che valga per qualsiasi disco: un test di sensibilità con dischi generici su tutti i server inverte la fase 1 (vedere i limiti noti del modello) |
 | Il registro, autoattestato, riporta il piano prima del primo file di prezzo; le modifiche successive pubblicate qui sono emendamenti datati | Che il verdetto «non possa essere regolato»: otto emendamenti sono stati fatti dopo l'inizio della cattura, ciascuno un file datato in `configs/` |
 | La condizione di rottura pre-registrata è stata valutata su 24 confronti (fase × moltiplicatore × fornitore), meno della griglia registrata; 8 superano il 10% di differenza tra i metodi di dimensionamento, tutti a ×2,5 e ×3,0 | Che il dimensionamento non conti mai: tra ×1,25 e ×2,00, incluso il punto di funzionamento, la differenza resta tra 4,8% e 9,4% |
 | I due cloud valutati in dollari americani a prezzo di listino, paese di fatturazione USA | Imposte e tasse brasiliane (ISS, PIS/COFINS, IOF), il listino in reais di IBM, sconti negoziati, o ciò che mostrerebbe una fattura a São Paulo |
@@ -183,11 +186,11 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | Limite | Effetto sulla differenza se corretto | AWS resta più economica |
 |---|---|---|
 | **Parità di IOPS.** `banco-1` e `banco-5` sono dimensionati sul livello di IOPS provisionati, abbinamento deciso nell'emendamento 03, dopo la cattura dei prezzi; la matrice sigillata nomina solo `banco-4` e `app-4`. Con entrambi su dischi generici, la riga dei blocchi si riduce molto. La tabella di sensibilità copre solo `banco-1` | fase 1: −87.667,81 (a 10.164,35); fase 2: −65.344,01 (a 63.102,86) | sì, in entrambe le fasi |
-| **Dischi generici ovunque.** La matrice di parità sigillata assegna IOPS riservate a `banco-4` e `app-4`. Questa riga toglie quel requisito a tutti i server | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
+| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga assegna 3 IOPS per GB ai dodici server per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O, e il progetto dichiara che senza IOPS riservate quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
 | **Archiviazione di DocumentDB fatturata tre volte.** Il modello moltiplica l'archiviazione consumata per il numero di repliche; la tariffa AWS è per GB consumato di un volume di cluster condiviso | fase 2: +18.396,03 | sì |
 | **Istanza di riferimento di RDS.** Il motivo registrato per valutare il cluster con un'istanza di riferimento di un'altra famiglia non regge nel file catturato, che riporta il prodotto multi-AZ con istanza di standby leggibile in quattro taglie | fase 2: −13.718,16 | sì |
 | **Repliche fatturate.** La parità vale per il calcolo; per il disco no (MongoDB 2 contro 3, Redis 2 contro 0). Il README afferma parità solo per il calcolo | fase 2: +9.198,01 (MongoDB a 2) o −5.940,70 (disco di Redis rimosso) | sì |
-| **Quota gratuita gp3 e crescita mensile.** Una sola quota gratuita è applicata a tutte le repliche insieme invece di una per volume (da sola: +1.347,37), e il disco che cresce è valutato sulle quantità del mese 0 (da solo: −1.330,47). I due errori quasi si annullano | fase 1: −304,47; fase 2: −15,10 (solo la crescita) | sì |
+| **Quota gratuita gp3 e crescita mensile.** Una sola quota gratuita è applicata a tutte le repliche insieme invece di una per volume (da sola: +1.347,37), e il costo del mese 0, quota inclusa, è moltiplicato per la crescita del disco (da solo: −1.330,47). I due errori quasi si annullano | fase 1: −304,47; fase 2: −15,10 (solo la crescita) | sì |
 | **Backup e scaglione S3.** Il backup resta alla dimensione iniziale mentre il disco cresce; S3 supera lo scaglione di 51.200 GB al mese 32 | fase 1: −659,74 (backup), +23,75 (S3) | sì |
 | **Spareggio degli SKU.** Il codice sceglie lo SKU più economico e poi il più piccolo; la pre-registrazione dice prima il più piccolo. Cambia solo ElastiCache | fase 2: −1.208,88 | sì |
 | **Unità degli host gestiti.** Il prezzo mensile dell'host IBM è ricavato da metriche orarie e per GB-mese; solo MongoDB torna a 730 ore. Per gli altri motori la correzione, segno compreso, dipende dalla convenzione sulle ore | fase 2: non calcolato | non dimostrato |
@@ -199,7 +202,7 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | **Punto di latenza.** Il p95 a ×1,50 è un'approssimazione di traffico intenso a un'utilizzazione di 0,5; la domanda per istanza non è dichiarata negli ingressi | non è un costo | n/a |
 | **Condizione di rottura.** La griglia pre-registrata è 7 utilizzazioni × 4 valori di variazione × 7 moltiplicatori; il valutatore itera 24 confronti di fase, moltiplicatore e fornitore | non è un costo | n/a |
 
-Cosa significa per chi legge: AWS resta più economica con ciascuna correzione calcolata da sola, tranne quando nessun server ha bisogno di IOPS riservate. Le correzioni della fase 1 applicate insieme (parità di IOPS, franchigia e crescita di gp3, backup e S3) lasciano una differenza di 8.519,26, prima del NAT Gateway che il progetto prevede e il modello non valuta. La **dimensione** della differenza e, nella fase 1, la sua direzione dipendono dalle prestazioni dei dischi ipotizzate. Sono emersi anche punti negli strumenti di cattura: il controllo di evidenza minima del
+Cosa significa per chi legge: AWS resta più economica con ciascuna correzione calcolata da sola; il test di sensibilità senza IOPS riservate inverte la fase 1. Le correzioni della fase 1 applicate insieme (parità di IOPS, franchigia e crescita di gp3, backup e S3) lasciano una differenza di 8.519,26, prima del NAT Gateway che il progetto prevede e il modello non valuta. La **dimensione** della differenza e, nella fase 1, la sua direzione dipendono dalle prestazioni dei dischi ipotizzate. Sono emersi anche punti negli strumenti di cattura: il controllo di evidenza minima del
 manifesto può stampare un esito positivo con evidenza mancante, e gli script di cattura non isolano un nuovo snapshot da
 quello congelato. Non toccano le tabelle pubblicate.
 

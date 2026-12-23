@@ -5,9 +5,9 @@
 Purpose
 -------
 Compares the 36-month gap (IBM Cloud minus AWS) under each known limit with the number the
-README prints. Most cases change ``src/tco.py`` in memory and run the published cost model;
-backup, object tier, whole hosts, standby product, load balancer and requests are computed
-beside it from the captured prices. The published tables are not written.
+README prints. Some cases change the configuration or ``src/tco.py`` in memory and run the published cost
+model; backup, object tier, whole hosts, standby product and load balancer are computed beside
+it from the captured prices, and requests from a fixed USD 0.28 per million. The published tables are not written.
 
 How to run
 ----------
@@ -149,7 +149,7 @@ class TestKnownLimits(unittest.TestCase):
             self.assertGreater(block(phase, cfg), gap(phase, cfg))
 
     def test_every_server_on_general_purpose_disks(self) -> None:
-        """Phase 1 reverses: IBM Cloud is the cheaper provider."""
+        """Sensitivity test: phase 1 reverses and IBM Cloud is the cheaper provider."""
         cfg = with_general_disks(None)
         self.assertLess(gap(1, cfg), 0)
         self.printed(gap(1, cfg), -25669.61, signed=False)

@@ -15,7 +15,7 @@ Claim map ("no picture without a claim")
   (``output/tabelas/decomposicao-do-gap.csv``).
 - card 2 and chart total row: the gap between the providers (``output/tabelas/tco-resumo.csv``).
 - card 3: the compute difference, which runs the other way in phase 1.
-- card 4: the phase 1 gap when every server uses general-purpose disks, run on the published
+- card 4: sensitivity test, the phase 1 gap when every server uses general-purpose disks, run on the published
   model (``src/tco.py``); ``tests/test_known_limits.py`` checks the same number.
 - chart: the per-item decomposition of the gap, both phases, on one common scale.
 
@@ -105,13 +105,13 @@ TEXT = {
         thousands=",",
         decimal=".",
         title="Block storage decides the bill",
-        tag="In phase 1, block storage alone differs by more than the whole gap between the providers. With general-purpose disks everywhere, phase 1 reverses.",
+        tag="In phase 1, block storage alone differs by more than the whole gap between the providers. Sensitivity test: with slower disks, the ranking reverses.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  prices captured 2026-08-13  ·  sealed SHA-256 chain",
         cards=[
             "USD, block-storage difference over 36 months (phase 1)",
             "USD, total gap between the providers (phase 1)",
             "USD, compute difference (phase 1): here IBM Cloud is cheaper",
-            "USD, the phase 1 gap with general-purpose disks on every server: IBM Cloud is cheaper",
+            "USD, sensitivity test: phase 1 with general-purpose disks; IBM Cloud is cheaper",
         ],
         chart_title="Where the 36-month gap comes from (USD, IBM Cloud minus AWS)",
         phase="Phase",
@@ -139,13 +139,13 @@ TEXT = {
         thousands=".",
         decimal=",",
         title="O armazenamento em bloco decide a conta",
-        tag="Na fase 1, só o armazenamento em bloco difere mais que a diferença total. Com discos de uso geral em todos os servidores, a fase 1 se inverte.",
+        tag="Na fase 1, só o armazenamento em bloco difere mais que a diferença total. Teste de sensibilidade: com discos mais lentos, a ordem se inverte.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  preços capturados em 13/08/2026  ·  cadeia SHA-256 selada",
         cards=[
             "USD, diferença do armazenamento em bloco em 36 meses (fase 1)",
             "USD, diferença total entre os provedores (fase 1)",
             "USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata",
-            "USD, fase 1 com discos de uso geral em todos os servidores: IBM é mais barata",
+            "USD, teste de sensibilidade: fase 1 com discos de uso geral; a IBM é mais barata",
         ],
         chart_title="De onde vem a diferença de 36 meses (USD, IBM Cloud menos AWS)",
         phase="Fase",
@@ -173,13 +173,13 @@ TEXT = {
         thousands=".",
         decimal=",",
         title="El almacenamiento en bloques decide la factura",
-        tag="En la fase 1, solo el almacenamiento en bloques difiere más que la diferencia total. Con discos de uso general en todos, la fase 1 se invierte.",
+        tag="En la fase 1, solo el almacenamiento en bloques difiere más que la diferencia total. Prueba de sensibilidad: con discos más lentos, el orden se invierte.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  precios capturados el 13/08/2026  ·  cadena SHA-256 sellada",
         cards=[
             "USD, diferencia del almacenamiento en bloques en 36 meses (fase 1)",
             "USD, diferencia total entre los proveedores (fase 1)",
             "USD, diferencia de cómputo (fase 1): aquí IBM Cloud es más barata",
-            "USD, fase 1 con discos de uso general en todos los servidores: IBM es más barata",
+            "USD, prueba de sensibilidad: fase 1 con discos de uso general; IBM es más barata",
         ],
         chart_title="De dónde viene la diferencia de 36 meses (USD, IBM Cloud menos AWS)",
         phase="Fase",
@@ -207,13 +207,13 @@ TEXT = {
         thousands=".",
         decimal=",",
         title="L'archiviazione a blocchi decide il conto",
-        tag="Nella fase 1, la sola archiviazione a blocchi differisce più della differenza totale. Con dischi generici su tutti i server, la fase 1 si inverte.",
+        tag="Nella fase 1, la sola archiviazione a blocchi differisce più della differenza totale. Test di sensibilità: con dischi più lenti, l'ordine si inverte.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  prezzi rilevati il 13/08/2026  ·  catena SHA-256 sigillata",
         cards=[
             "USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1)",
             "USD, differenza totale tra i fornitori (fase 1)",
             "USD, differenza di calcolo (fase 1): qui IBM Cloud costa meno",
-            "USD, la differenza della fase 1 con dischi generici ovunque: IBM Cloud costa meno",
+            "USD, test di sensibilità: fase 1 con dischi generici; IBM Cloud costa meno",
         ],
         chart_title="Da dove viene la differenza di 36 mesi (USD, IBM Cloud meno AWS)",
         phase="Fase",
@@ -241,13 +241,13 @@ TEXT = {
         thousands=",",
         decimal=".",
         title="אחסון הבלוקים קובע את החשבון",
-        tag="בשלב 1 אחסון הבלוקים לבדו שונה יותר מהפער כולו. עם דיסקים כלליים בכל השרתים שלב 1 מתהפך.",
+        tag="בשלב 1 אחסון הבלוקים לבדו שונה יותר מהפער כולו. מבחן רגישות: עם דיסקים איטיים יותר הדירוג מתהפך.",
         chips="IBM Cloud br-sao מול AWS sa-east-1  ·  מחירים שנלכדו ב-2026-08-13  ·  שרשרת SHA-256 חתומה",
         cards=[
             "דולר, ההפרש באחסון בלוקים ב-36 חודשים (שלב 1)",
             "דולר, הפער הכולל בין הספקים (שלב 1)",
             "דולר, ההפרש בחישוב (שלב 1): כאן IBM Cloud זולה יותר",
-            "דולר, הפער בשלב 1 עם דיסקים כלליים בכל השרתים: IBM Cloud זולה יותר",
+            "דולר, מבחן רגישות: שלב 1 עם דיסקים כלליים; IBM Cloud זולה יותר",
         ],
         chart_title="מניין בא הפער ל-36 חודשים (דולר, IBM Cloud פחות AWS)",
         phase="שלב",
@@ -394,7 +394,8 @@ def fit(s: str, width: int, most: int) -> list[str]:
     s : str
         Text to wrap.
     width : int
-        Maximum characters per line. most : int
+        Maximum characters per line.
+    most : int
         Maximum number of lines.
 
     Returns
