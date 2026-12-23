@@ -23,7 +23,7 @@
 > **Finding.** For a twelve-server migration priced in São Paulo on **13 August 2026**, AWS is cheaper than IBM Cloud in
 > both phases. In phase 1 the gap is **USD 97,832.16 over 36 months**, and block storage alone differs by
 > **USD 110,506.60**. The result depends on disk performance. In a sensitivity test
-> with 3 IOPS per GB on the twelve servers, below what the design specifies for `banco-4` and `app-4`, phase 1 reverses and
+> with a target of 3 IOPS per GB on the twelve servers, below what the design specifies for `banco-4` and `app-4`, phase 1 reverses and
 > IBM Cloud is **USD 25,669.61** cheaper (see Known model limits).
 
 > [!WARNING]

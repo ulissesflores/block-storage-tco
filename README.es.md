@@ -23,7 +23,7 @@
 > **Hallazgo.** Para una migración de doce servidores valorada en São Paulo el **13 de agosto de 2026**, AWS es más barata
 > que IBM Cloud en las dos fases. En la fase 1 la diferencia es de **USD 97.832,16 en 36 meses**, y solo el almacenamiento en
 > bloques difiere en **USD 110.506,60**. El resultado depende del rendimiento de disco. En una
-> prueba de sensibilidad con 3 IOPS por GB en los doce servidores, por debajo de lo que el diseño especifica para `banco-4` y
+> prueba de sensibilidad con un objetivo de 3 IOPS por GB en los doce servidores, por debajo de lo que el diseño especifica para `banco-4` y
 > `app-4`, la fase 1 se invierte e IBM Cloud es **USD 25.669,61** más barata (véanse los límites conocidos del modelo).
 
 > [!WARNING]

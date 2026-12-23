@@ -23,7 +23,7 @@
 > **Risultato.** Per una migrazione di dodici server valutata a San Paolo il **13 agosto 2026**, AWS costa meno di IBM Cloud
 > in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, e la sola archiviazione a blocchi
 > differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi. In un
-> test di sensibilità con 3 IOPS per GB sui dodici server, al di sotto di quanto il progetto specifica per `banco-4` e
+> test di sensibilità con un obiettivo di 3 IOPS per GB sui dodici server, al di sotto di quanto il progetto specifica per `banco-4` e
 > `app-4`, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno (vedere i limiti noti del modello).
 
 > [!WARNING]
@@ -183,7 +183,7 @@ alla base pubblicata (97.832,16 nella fase 1, 128.446,87 nella fase 2). `tests/t
 | Limite | Effetto sulla differenza se corretto | AWS resta più economica |
 |---|---|---|
 | **Parità di IOPS.** `banco-1` e `banco-5` sono dimensionati sul livello di IOPS provisionati, abbinamento deciso nell'emendamento 03, dopo la cattura dei prezzi; la matrice sigillata nomina solo `banco-4` e `app-4`. Con entrambi su dischi generici, la riga dei blocchi si riduce molto. La tabella di sensibilità copre solo `banco-1` | fase 1: −87.667,81 (a 10.164,35); fase 2: −65.344,01 (a 63.102,86) | sì, in entrambe le fasi |
-| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga fissa a 3 IOPS per GB l'obiettivo di disco della fase 1 dei dodici, per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O; per `banco-4` il progetto dichiara che senza IOPS provisionati quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
+| **Test di sensibilità: dischi generici su tutti i server.** Il progetto assegna 10 IOPS per GB a `banco-1`, `banco-4`, `banco-5` e `app-4`; questa riga fissa a 3 IOPS per GB l'obiettivo di prestazioni dei dischi dei dodici server nella fase 1, per i 36 mesi, ai prezzi del 2026-08-13. `banco-4` e `app-4` richiedono elevato throughput di scrittura o di I/O; per `banco-4` il progetto dichiara che senza IOPS provisionati quel requisito non è soddisfatto | fase 1: IBM Cloud costa 25.669,61 in meno; fase 2: differenza di 56.721,61 | no nella fase 1, sì nella fase 2 |
 | **Archiviazione di DocumentDB fatturata tre volte.** Il modello moltiplica l'archiviazione consumata per il numero di repliche; la tariffa AWS è per GB consumato di un volume di cluster condiviso | fase 2: +18.396,03 | sì |
 | **Istanza di riferimento di RDS.** Il motivo registrato per valutare il cluster con un'istanza di riferimento di un'altra famiglia non regge nel file catturato, che riporta il prodotto multi-AZ con istanza di standby leggibile in quattro taglie | fase 2: −13.718,16 | sì |
 | **Repliche fatturate.** La parità vale per il calcolo; per il disco no (MongoDB 2 contro 3, Redis 2 contro 0). Il README afferma parità solo per il calcolo | fase 2: +9.198,01 (MongoDB a 2) o −5.940,70 (disco di Redis rimosso) | sì |
