@@ -31,7 +31,10 @@ identifiers:
     description: Concept DOI — always resolves to the latest version
   - type: doi
     value: 10.5281/zenodo.21955052
-    description: Version DOI of v1.0.0 — the deposit that minted the record
+    description: Version DOI of v1.0.0-rc1 — the deposit that minted the record
+  - type: doi
+    value: 10.5281/zenodo.21955088
+    description: Version DOI of v1.0.0
   - type: doi
     value: 10.5281/zenodo.21957640
     description: Version DOI of v1.1.0

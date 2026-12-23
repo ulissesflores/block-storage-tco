@@ -4,6 +4,14 @@ All notable changes to this repository are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `CITATION.cff` gave the DOI of the release candidate as the one of v1.0.0. By the archive each
+  deposit holds, 10.5281/zenodo.21955052 is v1.0.0-rc1 and 10.5281/zenodo.21955088 is v1.0.0. This
+  corrects the relabelling made in 1.2.0.
+
 ## [1.7.1] — 2026-08-16
 
 Two defects that the previous release introduced, plus two reconciliations. Nothing here changes a
