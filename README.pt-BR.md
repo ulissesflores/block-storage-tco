@@ -35,7 +35,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="110.507 USD, diferença do armazenamento em bloco em 36 meses (fase 1); 97.832 USD, diferença total entre os provedores (fase 1); 10.164 USD, diferença da fase 1 com discos de uso geral em dois servidores de banco de dados; −25.670 USD, teste de sensibilidade: fase 1, tudo em disco de uso geral; a IBM é mais barata" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="110.507 USD, diferença do armazenamento em bloco em 36 meses (fase 1); 97.832 USD, diferença total entre os provedores (fase 1); 10.164 USD, diferença da fase 1 com discos de uso geral em dois servidores de banco de dados; −25.670 USD, sensibilidade: fase 1 com discos de uso geral em todos os servidores; IBM é mais barata" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Este repositório é a **evidência e o cálculo** por trás de um estudo de caso sobre a migração de uma infraestrutura local para a
