@@ -5,9 +5,10 @@ abstract: >-
   Raw price bodies captured on 2026-08-13 from the IBM Cloud Global Catalog (br-sao) and
   the AWS Price List (sa-east-1), the code that captured them, and a deterministic
   36-month total-cost-of-ownership model for a twelve-server migration under two sizing
-  methods. For this workload AWS is cheaper in both phases, and the gap is produced by a
-  single line item: block storage, USD 110,507 apart over 36 months — more than the total
-  gap between the providers. Every published number is asserted by a test; the captured
+  methods. For this workload AWS is cheaper in both phases, and with the disk performance
+  assumed, block storage alone is USD 110,507 apart over 36 months in phase 1, more than
+  the total gap. With general-purpose disks on every server, phase 1 reverses. Tests check
+  the headline results and the computed limits; the captured
   evidence recomputes to the stage hashes of the study's sealed provenance chain.
 type: software
 authors:

@@ -15,8 +15,8 @@ Claim map ("no picture without a claim")
   (``output/tabelas/decomposicao-do-gap.csv``).
 - card 2 and chart total row: the gap between the providers (``output/tabelas/tco-resumo.csv``).
 - card 3: the compute difference, which runs the other way in phase 1.
-- card 4: how many points of the sizing sweep keep the same cheaper provider
-  (``output/tabelas/ponto-de-virada.csv``).
+- card 4: the phase 1 gap when every server uses general-purpose disks, run on the published
+  model (``src/tco.py``); ``tests/test_known_limits.py`` checks the same number.
 - chart: the per-item decomposition of the gap, both phases, on one common scale.
 
 Inputs
@@ -45,8 +45,10 @@ Carlos Ulisses Flores, ORCID 0000-0002-6034-7765. https://github.com/ulissesflor
 
 from __future__ import annotations
 
+import copy
 import csv
 import json
+import sys
 import unittest
 from html import escape
 from pathlib import Path
@@ -54,6 +56,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = ROOT / "output" / "tabelas"
 OUT = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(ROOT / "src"))
+import tco  # noqa: E402
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
@@ -100,14 +105,13 @@ TEXT = {
         thousands=",",
         decimal=".",
         title="Block storage decides the bill",
-        tag="Two public clouds, one migration, 36 months: a single line item is larger than the "
-        "whole gap between the providers.",
+        tag="In phase 1, block storage alone differs by more than the whole gap between the providers. With general-purpose disks everywhere, phase 1 reverses.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  prices captured 2026-08-13  ·  sealed SHA-256 chain",
         cards=[
             "USD, block-storage difference over 36 months (phase 1)",
             "USD, total gap between the providers (phase 1)",
-            "USD, compute difference: here IBM Cloud is the cheaper one",
-            "sizing points where the cheaper provider does not change",
+            "USD, compute difference (phase 1): here IBM Cloud is cheaper",
+            "USD, the phase 1 gap with general-purpose disks on every server: IBM Cloud is cheaper",
         ],
         chart_title="Where the 36-month gap comes from (USD, IBM Cloud minus AWS)",
         phase="Phase",
@@ -123,7 +127,7 @@ TEXT = {
             "egress": "Data transfer out",
             "premio-gerenciado": "Managed-service surcharge",
             "backup": "Backup",
-            "rede-ip-balanceador": "Network, IP, load balancer",
+            "rede-ip-balanceador": "Load balancers",
             "ia": "AI layer",
         },
         alt_chart="Per-item decomposition of the 36-month gap between IBM Cloud and AWS in both "
@@ -135,14 +139,13 @@ TEXT = {
         thousands=".",
         decimal=",",
         title="O armazenamento em bloco decide a conta",
-        tag="Duas nuvens públicas, uma migração, 36 meses: uma única linha de custo é maior que "
-        "toda a diferença entre os provedores.",
+        tag="Na fase 1, só o armazenamento em bloco difere mais que a diferença total. Com discos de uso geral em todos os servidores, a fase 1 se inverte.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  preços capturados em 13/08/2026  ·  cadeia SHA-256 selada",
         cards=[
             "USD, diferença do armazenamento em bloco em 36 meses (fase 1)",
             "USD, diferença total entre os provedores (fase 1)",
-            "USD, diferença de computação: aqui a IBM Cloud é a mais barata",
-            "pontos de dimensionamento em que o provedor mais barato não muda",
+            "USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata",
+            "USD, a diferença da fase 1 com discos de uso geral em tudo: a IBM Cloud é mais barata",
         ],
         chart_title="De onde vem a diferença de 36 meses (USD, IBM Cloud menos AWS)",
         phase="Fase",
@@ -158,7 +161,7 @@ TEXT = {
             "egress": "Saída de dados",
             "premio-gerenciado": "Adicional dos gerenciados",
             "backup": "Backup",
-            "rede-ip-balanceador": "Rede, IP e balanceador",
+            "rede-ip-balanceador": "Balanceadores",
             "ia": "Camada de IA",
         },
         alt_chart="Decomposição por item da diferença de 36 meses entre IBM Cloud e AWS nas duas "
@@ -170,14 +173,13 @@ TEXT = {
         thousands=".",
         decimal=",",
         title="El almacenamiento en bloques decide la factura",
-        tag="Dos nubes públicas, una migración, 36 meses: una sola partida pesa más que toda la "
-        "diferencia entre los proveedores.",
+        tag="En la fase 1, solo el almacenamiento en bloques difiere más que la diferencia total. Con discos de uso general en todos, la fase 1 se invierte.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  precios capturados el 13/08/2026  ·  cadena SHA-256 sellada",
         cards=[
             "USD, diferencia del almacenamiento en bloques en 36 meses (fase 1)",
             "USD, diferencia total entre los proveedores (fase 1)",
-            "USD, diferencia de cómputo: aquí IBM Cloud es la más barata",
-            "puntos de dimensionamiento en los que el proveedor más barato no cambia",
+            "USD, diferencia de cómputo (fase 1): aquí IBM Cloud es más barata",
+            "USD, la diferencia de la fase 1 con discos de uso general: IBM Cloud es más barata",
         ],
         chart_title="De dónde viene la diferencia de 36 meses (USD, IBM Cloud menos AWS)",
         phase="Fase",
@@ -193,7 +195,7 @@ TEXT = {
             "egress": "Salida de datos",
             "premio-gerenciado": "Adicional de gestionados",
             "backup": "Copia de seguridad",
-            "rede-ip-balanceador": "Red, IP y balanceador",
+            "rede-ip-balanceador": "Balanceadores",
             "ia": "Capa de IA",
         },
         alt_chart="Descomposición por partida de la diferencia de 36 meses entre IBM Cloud y AWS "
@@ -205,14 +207,13 @@ TEXT = {
         thousands=".",
         decimal=",",
         title="L'archiviazione a blocchi decide il conto",
-        tag="Due cloud pubblici, una migrazione, 36 mesi: una sola voce di costo supera l'intera "
-        "differenza tra i fornitori.",
+        tag="Nella fase 1, la sola archiviazione a blocchi differisce più della differenza totale. Con dischi generici su tutti i server, la fase 1 si inverte.",
         chips="IBM Cloud br-sao vs AWS sa-east-1  ·  prezzi rilevati il 13/08/2026  ·  catena SHA-256 sigillata",
         cards=[
             "USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1)",
             "USD, differenza totale tra i fornitori (fase 1)",
-            "USD, differenza di calcolo: qui IBM Cloud è la più economica",
-            "punti di dimensionamento in cui il fornitore più economico non cambia",
+            "USD, differenza di calcolo (fase 1): qui IBM Cloud costa meno",
+            "USD, la differenza della fase 1 con dischi generici ovunque: IBM Cloud costa meno",
         ],
         chart_title="Da dove viene la differenza di 36 mesi (USD, IBM Cloud meno AWS)",
         phase="Fase",
@@ -228,7 +229,7 @@ TEXT = {
             "egress": "Traffico in uscita",
             "premio-gerenciado": "Extra dei servizi gestiti",
             "backup": "Backup",
-            "rede-ip-balanceador": "Rete, IP e bilanciatore",
+            "rede-ip-balanceador": "Bilanciatori",
             "ia": "Livello IA",
         },
         alt_chart="Scomposizione per voce della differenza di 36 mesi tra IBM Cloud e AWS nelle "
@@ -240,13 +241,13 @@ TEXT = {
         thousands=",",
         decimal=".",
         title="אחסון הבלוקים קובע את החשבון",
-        tag="שני ענני ציבור, הגירה אחת, 36 חודשים: סעיף עלות אחד גדול מכל הפער בין הספקים.",
+        tag="בשלב 1 אחסון הבלוקים לבדו שונה יותר מהפער כולו. עם דיסקים כלליים בכל השרתים שלב 1 מתהפך.",
         chips="IBM Cloud br-sao מול AWS sa-east-1  ·  מחירים שנלכדו ב-2026-08-13  ·  שרשרת SHA-256 חתומה",
         cards=[
             "דולר, ההפרש באחסון בלוקים ב-36 חודשים (שלב 1)",
             "דולר, הפער הכולל בין הספקים (שלב 1)",
-            "דולר, ההפרש בחישוב: כאן IBM Cloud הזולה יותר",
-            "נקודות קביעת גודל שבהן הספק הזול יותר אינו משתנה",
+            "דולר, ההפרש בחישוב (שלב 1): כאן IBM Cloud זולה יותר",
+            "דולר, הפער בשלב 1 עם דיסקים כלליים בכל השרתים: IBM Cloud זולה יותר",
         ],
         chart_title="מניין בא הפער ל-36 חודשים (דולר, IBM Cloud פחות AWS)",
         phase="שלב",
@@ -262,7 +263,7 @@ TEXT = {
             "egress": "תעבורת נתונים יוצאת",
             "premio-gerenciado": "תוספת עלות של שירותים מנוהלים",
             "backup": "גיבוי",
-            "rede-ip-balanceador": "רשת, IP ומאזן עומסים",
+            "rede-ip-balanceador": "מאזני עומסים",
             "ia": "שכבת בינה מלאכותית",
         },
         alt_chart="פירוק הפער ל-36 חודשים בין IBM Cloud ל-AWS לפי סעיף בשני השלבים: אחסון בלוקים הוא "
@@ -286,6 +287,16 @@ def _rows(name: str) -> list[dict]:
     """
     with (TABLES / name).open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def general_disks_gap() -> float:
+    """Return the phase 1 gap of the cost model with general-purpose disks on every server."""
+    cfg = tco.carregar()
+    cfg["projeto"] = copy.deepcopy(cfg["projeto"])
+    for entry in cfg["projeto"]["de_para"]:
+        entry["fase1_ibm"]["disco"] = "gen2-volume-general-purpose"
+    ibm, aws = (tco.cenario(cfg, cloud, 1, 1.0)["total_36m"] for cloud in ("ibm", "aws"))
+    return round(ibm - aws, 2)
 
 
 def measure() -> dict:
@@ -312,6 +323,7 @@ def measure() -> dict:
         "total_gap": {p: round(total[(p, "ibm")] - total[(p, "aws")], 2) for p in ("1", "2")},
         "sweep_points": len(sweep),
         "sweep_same_winner": sum(r["vencedor"] == "aws" for r in sweep),
+        "gap_1_general_disks": general_disks_gap(),
         "tests": suite.countTestCases(),
     }
 
@@ -372,6 +384,29 @@ def wrap(s: str, width: int) -> list[str]:
         else:
             cur = f"{cur} {w}".strip()
     return lines + [cur]
+
+
+def fit(s: str, width: int, most: int) -> list[str]:
+    """Wrap ``s`` and raise when it needs more than ``most`` lines, instead of cutting it.
+
+    Parameters
+    ----------
+    s : str
+        Text to wrap.
+    width : int
+        Maximum characters per line.
+    most : int
+        Maximum number of lines.
+
+    Returns
+    -------
+    list of str
+        The lines.
+    """
+    lines = wrap(s, width)
+    if len(lines) > most:
+        raise ValueError(f"{len(lines)} lines, at most {most}: {s}")
+    return lines
 
 
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
@@ -508,7 +543,7 @@ def banner(lang: str, theme: str) -> str:
             rtl,
         )
     )
-    for k, line in enumerate(wrap(T["tag"], 78 if not rtl else 66)):
+    for k, line in enumerate(fit(T["tag"], 78 if not rtl else 66, 2)):
         body.append(text(ax, 212 + k * 30, line, c["ink"], 22, 400, side, rtl))
     body.append(text(ax, 276, T["chips"], c["mute"], 16, 400, side, rtl))
     alt = f"block-storage-tco: {T['tag']}"
@@ -538,7 +573,7 @@ def cards(lang: str, theme: str, facts: dict) -> str:
         fmt(g["1/bloco"], lang),
         fmt(facts["total_gap"]["1"], lang),
         fmt(g["1/compute"], lang),
-        f"{facts['sweep_same_winner']}/{facts['sweep_points']}",
+        fmt(facts["gap_1_general_disks"], lang),
     ]
     w, h, cw, gap = 1280, 220, 292, 20
     body = [f'<rect width="{w}" height="{h}" rx="18" fill="{c["bg"]}"/>']
@@ -555,7 +590,7 @@ def cards(lang: str, theme: str, facts: dict) -> str:
         anchor = "end" if T["rtl"] else "start"
         fill = c["acc"] if i == 0 else (c["neg"] if i == 2 else c["ink"])
         body.append(text(cx, 90, shown[i], fill, 50, 700, anchor))
-        for k, line in enumerate(wrap(T["cards"][i], 30 if not T["rtl"] else 26)[:4]):
+        for k, line in enumerate(fit(T["cards"][i], 32 if not T["rtl"] else 28, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, T["rtl"]))
     alt = "; ".join(f"{n} {lbl}" for n, lbl in zip(shown, T["cards"], strict=True))
     return svg(w, h, alt, body)

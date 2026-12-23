@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "about": "Tree seals (RFC 6962 Merkle root over every published file) that earlier states of this repository carried. The seal in force is the one in provenance.json. The bridge to the sealed chain (environment and data stages) is identical in all of them.",
+  "about": "Tree seals (RFC 6962 Merkle root over every tracked file except assets/demo/, checksums.sha256 and provenance.json) that earlier states of this repository carried. The seal in force is the one in provenance.json. The bridge to the sealed chain (environment and data stages) is identical in all of them.",
   "bridge": {
     "environment": "e116b39d689216d7ee6b936adc6133dd8532071fa07ce16c39fa2c379b1e543d",
     "data": "d1221100a76ce4e0bdd90dedd20e029d063a3b46d7a31f9bb706b63173d5ca95"
@@ -34,7 +34,14 @@
       "files": 175,
       "tree_hash": "923609ef9cc58163e6d71e50323a3e37cf7f5c014cc94dc3a497e2acfd7766a5",
       "how_to_check": "git checkout 55ae1e8 && python3 make_provenance.py --verify"
+    },
+    {
+      "state": "main after the Best Practices answers and the badge",
+      "commit": "431aaf23abbe6148a32989c669ccfa85c15a1e75",
+      "files": 177,
+      "tree_hash": "e715a921fe101859fbaf22e29d01a5a68b966e4fce18b83d5cb9eacf4aa12212",
+      "how_to_check": "git checkout 431aaf2 && python3 make_provenance.py --verify"
     }
   ],
-  "why_the_seal_changed": "The tree seal covers every published file, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it. The last change (ADR-004) touched only the lint configuration, the CI workflow, the contributing guide, the pull request template, the hash-pinned tool requirements and one public-only test; no file of src/ and no sealed test was edited. The change after that (ADR-005) added the Best Practices answers file, the project badge in the five READMEs and the ADR itself; no file of src/, no sealed test, table, figure or price record was edited."
+  "why_the_seal_changed": "The tree seal covers those files, so adding the security workflows, the community files, the five-language README, its art and the integrity-layer fixes necessarily changes it. No captured price record, table, figure or test result changed: the two bridged stages above are the same. The terminal recordings in assets/demo/ print the seal and are therefore outside it. The ADR-004 change touched only the lint configuration, the CI workflow, the contributing guide, the pull request template, the hash-pinned tool requirements and one public-only test; no file of src/ and no sealed test was edited. The change after that (ADR-005) added the Best Practices answers file, the project badge in the five READMEs and the ADR itself; no file of src/, no sealed test, table, figure or price record was edited. The last change (ADR-006) corrected claims in the READMEs, the metadata and the art, and added one test and the ADR; no file of src/, no sealed test, table, figure of the study or price record was edited."
 }
