@@ -21,10 +21,13 @@
 
 > [!IMPORTANT]
 > **Risultato.** Per una migrazione di dodici server valutata a San Paolo il **13 agosto 2026**, AWS costa meno di IBM Cloud
-> in entrambe le fasi. Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, e la sola archiviazione a blocchi
-> differisce di **USD 110.506,60**. Il risultato dipende dalle prestazioni dei dischi. In un
-> test di sensibilità con un obiettivo di 3 IOPS per GB sui dodici server, al di sotto di quanto lo studio ipotizza per `banco-4` e
-> `app-4`, la fase 1 si inverte e IBM Cloud costa **USD 25.669,61** in meno (vedere i limiti noti del modello).
+> in entrambe le fasi.
+> Nella fase 1 la differenza è di **USD 97.832,16 in 36 mesi**, con dischi più veloci (10 IOPS per GB) su
+> quattro dei dodici server. Il piano sigillato si contraddice su due dei quattro: la sua mappatura dei server assegna loro
+> dischi più veloci, la sua matrice di parità no. Un emendamento fatto dopo la cattura dei prezzi ha registrato il conflitto e
+> ha mantenuto i dischi più veloci, con lo stesso obiettivo sui due cloud. Con dischi generici su quei due, la differenza
+> scende a **USD 10.164,35**. In un test di sensibilità con un obiettivo di 3 IOPS per GB su tutti e dodici, IBM Cloud costa
+> **USD 25.669,61** in meno (vedere i limiti noti del modello).
 
 > [!WARNING]
 > **Il prezzo è una fotografia, non un listino.** Tutti i prezzi qui riportati sono stati serviti il **2026-08-13** e non
@@ -33,7 +36,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="110.507 USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1); 97.832 USD, differenza totale tra i fornitori (fase 1); −3.348 USD, differenza di calcolo (fase 1): qui IBM Cloud costa meno; −25.670 USD, test di sensibilità: fase 1 con dischi generici; IBM Cloud costa meno" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="110.507 USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1); 97.832 USD, differenza totale tra i fornitori (fase 1); 10.164 USD, differenza della fase 1 con dischi generici su due server di database; −25.670 USD, test di sensibilità: fase 1 con dischi generici; IBM Cloud costa meno" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Questo repository è l'**evidenza e il calcolo** alla base di uno studio di caso sulla migrazione di un parco locale verso il

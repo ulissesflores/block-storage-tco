@@ -14,7 +14,7 @@ Claim map ("no picture without a claim")
 - card 1 and chart, phase 1 block-storage row: block-storage difference over 36 months
   (``output/tabelas/decomposicao-do-gap.csv``).
 - card 2 and chart total row: the gap between the providers (``output/tabelas/tco-resumo.csv``).
-- card 3: the compute difference, which runs the other way in phase 1.
+- card 3: the phase 1 gap when `banco-1` and `banco-5` use general-purpose disks, run on the published model.
 - card 4: sensitivity test, the phase 1 gap when every server uses general-purpose disks, run on the published
   model (``src/tco.py``); ``tests/test_known_limits.py`` checks the same number.
 - chart: the per-item decomposition of the gap, both phases, on one common scale.
@@ -110,7 +110,7 @@ TEXT = {
         cards=[
             "USD, block-storage difference over 36 months (phase 1)",
             "USD, total gap between the providers (phase 1)",
-            "USD, compute difference (phase 1): here IBM Cloud is cheaper",
+            "USD, phase 1 gap with general-purpose disks on two database servers",
             "USD, sensitivity test: phase 1 with general-purpose disks; IBM Cloud is cheaper",
         ],
         chart_title="Where the 36-month gap comes from (USD, IBM Cloud minus AWS)",
@@ -144,7 +144,7 @@ TEXT = {
         cards=[
             "USD, diferença do armazenamento em bloco em 36 meses (fase 1)",
             "USD, diferença total entre os provedores (fase 1)",
-            "USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata",
+            "USD, diferença da fase 1 com discos de uso geral em dois servidores de banco",
             "USD, teste de sensibilidade: fase 1 com discos de uso geral; a IBM é mais barata",
         ],
         chart_title="De onde vem a diferença de 36 meses (USD, IBM Cloud menos AWS)",
@@ -178,7 +178,7 @@ TEXT = {
         cards=[
             "USD, diferencia del almacenamiento en bloques en 36 meses (fase 1)",
             "USD, diferencia total entre los proveedores (fase 1)",
-            "USD, diferencia de cómputo (fase 1): aquí IBM Cloud es más barata",
+            "USD, diferencia de la fase 1 con discos de uso general en dos servidores de base de datos",
             "USD, prueba de sensibilidad: fase 1 con discos de uso general; IBM es más barata",
         ],
         chart_title="De dónde viene la diferencia de 36 meses (USD, IBM Cloud menos AWS)",
@@ -212,7 +212,7 @@ TEXT = {
         cards=[
             "USD, differenza dell'archiviazione a blocchi in 36 mesi (fase 1)",
             "USD, differenza totale tra i fornitori (fase 1)",
-            "USD, differenza di calcolo (fase 1): qui IBM Cloud costa meno",
+            "USD, differenza della fase 1 con dischi generici su due server di database",
             "USD, test di sensibilità: fase 1 con dischi generici; IBM Cloud costa meno",
         ],
         chart_title="Da dove viene la differenza di 36 mesi (USD, IBM Cloud meno AWS)",
@@ -246,7 +246,7 @@ TEXT = {
         cards=[
             "דולר, ההפרש באחסון בלוקים ב-36 חודשים (שלב 1)",
             "דולר, הפער הכולל בין הספקים (שלב 1)",
-            "דולר, ההפרש בחישוב (שלב 1): כאן IBM Cloud זולה יותר",
+            "דולר, הפער בשלב 1 עם דיסקים כלליים בשני שרתי מסד נתונים",
             "דולר, מבחן רגישות: שלב 1 עם דיסקים כלליים; IBM Cloud זולה יותר",
         ],
         chart_title="מניין בא הפער ל-36 חודשים (דולר, IBM Cloud פחות AWS)",
@@ -289,12 +289,13 @@ def _rows(name: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def general_disks_gap() -> float:
-    """Return the phase 1 gap of the cost model with general-purpose disks on every server."""
+def general_disks_gap(servers: tuple[str, ...] | None = None) -> float:
+    """Return the phase 1 gap with general-purpose disks on ``servers`` (``None`` = every server)."""
     cfg = tco.carregar()
     cfg["projeto"] = copy.deepcopy(cfg["projeto"])
     for entry in cfg["projeto"]["de_para"]:
-        entry["fase1_ibm"]["disco"] = "gen2-volume-general-purpose"
+        if servers is None or entry["id"] in servers:
+            entry["fase1_ibm"]["disco"] = "gen2-volume-general-purpose"
     ibm, aws = (tco.cenario(cfg, cloud, 1, 1.0)["total_36m"] for cloud in ("ibm", "aws"))
     return round(ibm - aws, 2)
 
@@ -323,6 +324,7 @@ def measure() -> dict:
         "total_gap": {p: round(total[(p, "ibm")] - total[(p, "aws")], 2) for p in ("1", "2")},
         "sweep_points": len(sweep),
         "sweep_same_winner": sum(r["vencedor"] == "aws" for r in sweep),
+        "gap_1_two_general_disks": general_disks_gap(("banco-1", "banco-5")),
         "gap_1_general_disks": general_disks_gap(),
         "tests": suite.countTestCases(),
     }
@@ -574,7 +576,7 @@ def cards(lang: str, theme: str, facts: dict) -> str:
     shown = [
         fmt(g["1/bloco"], lang),
         fmt(facts["total_gap"]["1"], lang),
-        fmt(g["1/compute"], lang),
+        fmt(facts["gap_1_two_general_disks"], lang),
         fmt(facts["gap_1_general_disks"], lang),
     ]
     w, h, cw, gap = 1280, 220, 292, 20
@@ -590,7 +592,7 @@ def cards(lang: str, theme: str, facts: dict) -> str:
         )
         cx = x + cw - 24 if T["rtl"] else x + 24
         anchor = "end" if T["rtl"] else "start"
-        fill = c["acc"] if i == 0 else (c["neg"] if i == 2 else c["ink"])
+        fill = c["acc"] if i == 0 else (c["neg"] if i == 3 else c["ink"])
         body.append(text(cx, 90, shown[i], fill, 50, 700, anchor))
         for k, line in enumerate(fit(T["cards"][i], 32 if not T["rtl"] else 28, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, T["rtl"]))

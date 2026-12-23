@@ -148,6 +148,7 @@ class TestKnownLimits(unittest.TestCase):
             self.printed(gap(phase, cfg) - BASE[phase], effect)
             self.printed(gap(phase, cfg), left, signed=False)
             self.assertGreater(block(phase, cfg), gap(phase, cfg))
+        self.assertAlmostEqual(block(1, cfg), 22838.79, delta=0.0051)
 
     def test_every_server_on_general_purpose_disks(self) -> None:
         """Sensitivity test: phase 1 reverses and IBM Cloud is the cheaper provider."""

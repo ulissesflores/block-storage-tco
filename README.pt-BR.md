@@ -21,10 +21,13 @@
 
 > [!IMPORTANT]
 > **Achado.** Para uma migração de doze servidores precificada em São Paulo em **13 de agosto de 2026**, a AWS é mais barata
-> que a IBM Cloud nas duas fases. Na fase 1 a diferença é de **USD 97.832,16 em 36 meses**, e só o armazenamento em bloco
-> difere em **USD 110.506,60**. O resultado depende do desempenho de disco. Num teste de
-> sensibilidade com alvo de 3 IOPS por GB nos doze servidores, abaixo do que o estudo supõe para `banco-4` e `app-4`, a fase 1
-> se inverte e a IBM Cloud fica **USD 25.669,61** mais barata (veja os limites conhecidos do modelo).
+> que a IBM Cloud nas duas fases.
+> Na fase 1 a diferença é de **USD 97.832,16 em 36 meses**, com discos mais rápidos (10 IOPS por GB) em
+> quatro dos doze servidores. O plano selado se contradiz sobre dois dos quatro: o de-para de servidores dá a eles discos mais
+> rápidos, a matriz de paridade não. Uma emenda feita depois da captura dos preços registrou o conflito e manteve os discos
+> mais rápidos, com o mesmo alvo nas duas nuvens. Com discos de uso geral nesses dois, a diferença cai para **USD 10.164,35**.
+> Num teste de sensibilidade com alvo de 3 IOPS por GB nos doze, a IBM Cloud fica **USD 25.669,61** mais barata (veja os
+> limites conhecidos do modelo).
 
 > [!WARNING]
 > **Preço é uma foto, não uma tabela de preços.** Todos os preços aqui foram servidos em **2026-08-13** e não são os de hoje.
@@ -33,7 +36,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="110.507 USD, diferença do armazenamento em bloco em 36 meses (fase 1); 97.832 USD, diferença total entre os provedores (fase 1); −3.348 USD, diferença de computação (fase 1): aqui a IBM Cloud é mais barata; −25.670 USD, teste de sensibilidade: fase 1 com discos de uso geral; a IBM é mais barata" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="110.507 USD, diferença do armazenamento em bloco em 36 meses (fase 1); 97.832 USD, diferença total entre os provedores (fase 1); 10.164 USD, diferença da fase 1 com discos de uso geral em dois servidores de banco; −25.670 USD, teste de sensibilidade: fase 1 com discos de uso geral; a IBM é mais barata" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Este repositório é a **evidência e o cálculo** por trás de um estudo de caso sobre a migração de uma infraestrutura local para a

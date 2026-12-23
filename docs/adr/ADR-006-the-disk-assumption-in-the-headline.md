@@ -14,12 +14,18 @@ for `banco-4` the design states that without provisioned IOPS the requirement is
 a second result, but a reader needs it to read the first one. A test recomputes the block costs from the price records and
 combines them with the other costs of the model; it gives the same gap.
 
+The other two, `banco-1` and `banco-5`, move the phase 1 gap most. The server mapping of the sealed plan gives them the
+10 IOPS tier; its parity matrix names only `banco-4` and `app-4`. Amendment 03, written after the prices were captured,
+records the conflict and keeps the tier, with the same target on AWS, which raises the AWS cost. With general-purpose disks
+on those two, the gap falls from 97,832.16 to 10,164.35, and block storage still differs by more than the gap (22,838.79).
+
 Two effects in the limits table were wrong: the growth of the gp3 disk alone is −1,330.47, not −1,651.84, and 1,000 GB per
 terabyte moves the gap by +161.41, not −161.41.
 
 ## Decision
 
-1. The first paragraph and one finding card state the reversal, named as a sensitivity test, with its condition.
+1. The first paragraph and two finding cards state the gap with general-purpose disks on the two databases, and the reversal
+   on every server, named as a sensitivity test.
 2. `tests/test_known_limits.py` recomputes every effect that has a number in the table, from the published model.
 3. The phase 1 corrections are run together. They leave a gap of 8,519.26, which replaces a sum of rounded effects.
 4. The managed-host correction has no number: its size and sign depend on the hour convention.
